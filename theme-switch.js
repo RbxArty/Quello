@@ -56,4 +56,27 @@
   }
 
   window.QThemeSwitch = { set: set };
+
+  /* Site-wide safety net: every page includes theme-switch.js, but until now the
+     click handler on #themeToggle was only wired by auth-common.js's wireHeader()
+     (called explicitly from dashboard.js / login.js). Pages that never call
+     wireHeader() — about.html, terms.html, privacy.html, profile.html, feedback.html,
+     server-discovery.html, global-leaderboard*.html — had a visible button that did
+     nothing. This wires it everywhere, once, without duplicating the component:
+     a data-flag prevents a double-binding (and a double-toggle) on pages that still
+     also call wireHeader() themselves. */
+  function wireThemeToggle() {
+    var btn = document.getElementById('themeToggle');
+    if (!btn || btn.dataset.qThemeWired) return;
+    btn.dataset.qThemeWired = '1';
+    btn.addEventListener('click', function () {
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      set(next, btn);
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', wireThemeToggle);
+  } else {
+    wireThemeToggle();
+  }
 })();

@@ -717,7 +717,8 @@
   /* ---- theme + language menu ---- */
   function wireHeader() {
     const themeToggle = document.getElementById('themeToggle');
-    if (themeToggle) {
+    if (themeToggle && !themeToggle.dataset.qThemeWired) {
+      themeToggle.dataset.qThemeWired = '1';
       themeToggle.addEventListener('click', () => {
         const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
         if (window.QThemeSwitch) { window.QThemeSwitch.set(next, themeToggle); return; }
