@@ -17,7 +17,9 @@ const CHARS={
 'doctor-strange':[['Doctor Strange','doctor-strange']],
 'doors':[['Seek','seek'],['Groundskeeper','groundskeeper'],['Dread','dread'],['Mischievous Light','mischievous-light']],
 'horizon-zero-dawn':[['Aloy','aloy']],
-'horizon-forbidden-west':[['Aloy','aloy']]
+'horizon-forbidden-west':[['Aloy','aloy']],
+'foundation':[['Seek','seek'],['The Watcher','the-watcher']],
+'growth-of-giggle-rp':[['Overcontrol','overcontrol']]
 };
 const LANG_INDEX={en:0,ru:1,de:2,fr:3,it:4};
 function charUrl(id){return 'character.html?id='+encodeURIComponent(id)+'&game='+encodeURIComponent(slug)}

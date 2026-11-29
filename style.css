@@ -306,3 +306,24 @@ button:focus-visible {
 @keyframes changelogReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.timeline-extra:not([hidden]) article{animation:none}.changelog-toggle{transition:none}}
 
+
+/* ---- Unified "Back to..." bar (ТЗ раздел 3) ----
+   One shared full-width style for every back-navigation link on the site,
+   replacing the previously inconsistent per-page implementations
+   (.about-back, .universe-back, .character-back were all differently
+   styled small pills; .dashboard-back-button lived squeezed inside the
+   header's actions row). This class is added ALONGSIDE each page's
+   existing class (kept for id/JS compatibility) and placed in its own
+   <nav class="quello-back-nav"> directly under the header. style.css is
+   loaded on every page, so this single rule is the one source of truth. */
+.quello-back-nav{width:100%;display:block;margin:14px auto 0}
+.quello-back-bar{display:flex!important;align-items:center;justify-content:center;gap:10px;
+  width:100%;box-sizing:border-box;min-height:54px;padding:14px 20px;border:0!important;
+  border-radius:16px;background:linear-gradient(100deg,#7c4dff,#c43c9b 62%,#e9455a)!important;
+  background-size:220% 100%;background-position:0 0;color:#fff!important;font-weight:750;
+  font-size:15px;text-decoration:none;transition:filter .2s ease,transform .2s ease,background-position .4s ease}
+.quello-back-bar:hover{filter:brightness(1.08);transform:translateY(-1px);background-position:100% 0;color:#fff!important}
+.quello-back-bar:active{transform:translateY(0) scale(.99)}
+.quello-back-bar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:600px){.quello-back-bar{min-height:50px;font-size:14px;padding:12px 16px;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.quello-back-bar{transition:none}}

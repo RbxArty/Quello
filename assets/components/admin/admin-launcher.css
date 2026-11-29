@@ -21,7 +21,11 @@ body .creator-fab{
 }
 body .creator-fab::before{
   content:"✦";
-  display:block;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
   color:#fff;
   font:800 23px/1 var(--font-ui,Arial,sans-serif);
   text-shadow:0 1px 8px rgba(255,255,255,.24);

@@ -944,43 +944,32 @@
       if (!members.length) {
         box.append(el('p', 'creator-muted', ownerText('teamEmpty')));
       } else {
-        const wrap = el('div', 'creator-table-wrap');
-        const table = el('table', 'creator-table creator-team-table');
-        const head = el('tr');
-        ['colName', 'colRole', 'colStatus'].forEach(key => {
-          const cell = el('th', '', ownerText(key));
-          cell.setAttribute('scope', 'col');
-          head.append(cell);
-        });
-        const thead = el('thead');
-        thead.append(head);
-        table.append(thead);
-        const tbody = el('tbody');
+        const grid = el('div', 'creator-team-grid');
         const roleLabel = { owner: 'roleOwner', admin: 'roleAdmin', developer: 'roleDeveloper', read_only: 'roleReadOnly' };
         members.forEach(member => {
-          const row = el('tr');
           const roleKey = roleLabel[member.role];
-          const teamColumns = ['colName', 'colRole', 'colStatus'];
-          const nameCell = el('td', 'creator-team-person');
-          if (member.avatar) {
-            const avatar = el('img', 'creator-team-avatar'); avatar.src = member.avatar; avatar.alt = ''; avatar.loading = 'lazy'; avatar.referrerPolicy = 'no-referrer'; nameCell.append(avatar);
-          }
-          nameCell.append(el('span', '', member.name));
+          const card = el('article', 'creator-team-card');
           if (member.banner && /^https:\/\/cdn\.discordapp\.com\/banners\//.test(member.banner)) {
-            row.classList.add('has-profile-banner');
-            row.style.backgroundImage = 'linear-gradient(90deg,rgba(12,14,22,.90),rgba(12,14,22,.76)),url("' + member.banner.replace(/["\\]/g, '') + '")';
+            card.classList.add('has-profile-banner');
+            card.style.backgroundImage = 'linear-gradient(100deg,rgba(12,14,22,.92),rgba(12,14,22,.78)),url("' + member.banner.replace(/["\\]/g, '') + '")';
           }
-          const cells = [
-            nameCell,
-            el('td', '', roleKey ? ownerText(roleKey) : member.role),
-            el('td', member.status === 'invited' ? 'creator-pending' : '', member.status === 'invited' ? ownerText('statusPending') : '')
-          ];
-          cells.forEach((cell, index) => { cell.dataset.label = ownerText(teamColumns[index]); row.append(cell); });
-          tbody.append(row);
+          if (member.avatar) {
+            const avatar = el('img', 'creator-team-avatar'); avatar.src = member.avatar; avatar.alt = ''; avatar.loading = 'lazy'; avatar.referrerPolicy = 'no-referrer';
+            card.append(avatar);
+          } else {
+            card.append(el('div', 'creator-team-avatar creator-team-avatar-fallback'));
+          }
+          const info = el('div', 'creator-team-info');
+          info.append(el('strong', 'creator-team-name', member.name));
+          if (member.id) info.append(el('span', 'creator-team-id', member.id));
+          const tags = el('div', 'creator-team-tags');
+          tags.append(el('span', 'creator-team-role', roleKey ? ownerText(roleKey) : member.role));
+          tags.append(el('span', `creator-team-status${member.status === 'invited' ? ' is-pending' : ' is-active'}`, member.status === 'invited' ? ownerText('statusPending') : ownerText('signedIn')));
+          info.append(tags);
+          card.append(info);
+          grid.append(card);
         });
-        table.append(tbody);
-        wrap.append(table);
-        box.append(wrap);
+        box.append(grid);
       }
       body.append(box);
     } catch (error) {
@@ -1131,16 +1120,15 @@
       const clear = el('button', 'creator-secondary', tr('clearFilters')); clear.type = 'button';
       filterBox.append(clear); body.append(filterBox);
 
-      const wrap = el('div', 'creator-table-wrap creator-log-wrap');
-      const table = el('table', `creator-table creator-log-table${audit ? ' creator-audit-table' : ''}`);
-      const headers = audit ? ['time', 'guild', 'event', 'status', 'user', 'details'] : ['time', 'guild', 'action', 'user', 'details'];
-      const headRow = el('tr'); headers.forEach(key => headRow.append(el('th', '', tr(key))));
-      const thead = el('thead'); thead.append(headRow); table.append(thead);
-      const tbody = el('tbody'); table.append(tbody); wrap.append(table); body.append(wrap);
+      const list = el('div', `creator-log-list${audit ? ' creator-audit-list' : ''}`);
+      body.append(list);
       const count = el('p', 'creator-muted creator-filter-count'); body.append(count);
       const empty = el('p', 'creator-muted');
       const more = el('button', 'creator-secondary', tr('loadMore')); more.type = 'button';
       body.append(more);
+
+      const actionKey = { create: 'created', edit: 'edited', delete: 'deleted', reset: 'counterReset', config: 'configChanged' };
+      const statusKey = { attempt: 'attempt', success: 'success', error: 'error', denied: 'deniedStatus' };
 
       const normalize = value => String(value ?? '').toLocaleLowerCase();
       const renderRows = () => {
@@ -1159,19 +1147,24 @@
           }
           return true;
         });
-        tbody.replaceChildren();
+        list.replaceChildren();
         filtered.forEach(item => {
-          const row = el('tr');
-          const values = audit
-            ? [item.created_at, item.guild_name, `${item.type || ''} / ${item.name || ''}`, item.status, item.user_name || item.user_id || '—', item.details || '—']
-            : [item.created_at, item.guild_name, item.action, item.user_name || item.user_id || '—', item.details || '—'];
-          values.forEach((value, index) => {
-            const cell = el('td', '', String(value ?? '—')); cell.dataset.label = tr(headers[index]);
-            if (headers[index] === 'details') cell.classList.add('creator-details-cell');
-            if (headers[index] === 'time') cell.classList.add('creator-time-cell');
-            row.append(cell);
-          });
-          tbody.append(row);
+          const card = el('article', 'creator-log-card');
+          const badges = el('div', 'creator-log-badges');
+          if (audit) {
+            const eventLabel = [item.type, item.name].filter(Boolean).join(' · ') || item.event || '—';
+            badges.append(el('span', 'creator-log-badge', eventLabel));
+            const statusCls = item.status === 'success' ? 'is-success' : (item.status === 'error' || item.status === 'denied') ? 'is-error' : 'is-neutral';
+            badges.append(el('span', `creator-log-badge ${statusCls}`, statusKey[item.status] ? ownerText(statusKey[item.status]) : (item.status || '—')));
+          } else {
+            badges.append(el('span', 'creator-log-badge', actionKey[item.action] ? tr(actionKey[item.action]) : (item.action || '—')));
+          }
+          card.append(badges);
+          const metaParts = [item.created_at, item.guild_name, item.user_name || item.user_id].filter(Boolean);
+          card.append(el('p', 'creator-log-meta', metaParts.join(' · ')));
+          const detailsText = item.details || (audit ? (item.event || '—') : '—');
+          card.append(el('p', 'creator-log-details', detailsText));
+          list.append(card);
         });
         empty.textContent = tr('noEntries');
         if (!filtered.length) body.insertBefore(empty, more); else empty.remove();

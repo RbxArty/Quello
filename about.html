@@ -7,12 +7,12 @@
 <meta content="#100b1c" name="theme-color"/>
 <title>About the Creator — Quello</title>
 <script src="auth-boot.js"></script>
-<script src="theme-switch.js?v=1"></script>
+<script src="theme-switch.js?v=3"></script>
 <link href="quello-avatar.webp" rel="icon" type="image/webp"/>
 <link href="style.css" rel="stylesheet"/><link href="theme.css" rel="stylesheet"/>
-<link href="creator-console.css?v=13" rel="stylesheet"/><link href="about.css?v=8" rel="stylesheet"/>
+<link href="creator-console.css?v=14" rel="stylesheet"/><link href="about.css?v=8" rel="stylesheet"/>
 <link href="brand-gradient.css?v=5" rel="stylesheet"/>
-<link href="header-avatar.css?v=3" rel="stylesheet"/>
+<link href="header-avatar.css?v=3" rel="stylesheet"/><link href="site-menu.css?v=1" rel="stylesheet"/>
 <link href="universe.css?v=11" rel="stylesheet"/>
 <link href="music-player.css?v=1" rel="stylesheet"/>
 <link href="sheet-select.css?v=2" rel="stylesheet"/>
@@ -31,6 +31,7 @@
 </div>
 </header>
 <main class="about-wrap">
+<nav class="quello-back-nav"><a class="about-back quello-back-bar" data-i18n="back" href="index.html#home">← Back to Quello</a></nav>
 <section class="about-card">
 <div class="about-orbit orbit-one"></div><div class="about-orbit orbit-two"></div>
 <div class="about-avatar" id="aboutAvatar">
@@ -52,7 +53,6 @@
 <img alt="" decoding="async" height="20" loading="lazy" src="https://cdn.simpleicons.org/tiktok/000000" width="20"/><span>TikTok</span>
 </a>
 </div>
-<a class="about-back" data-i18n="back" href="index.html#home">Back to Quello</a>
 </section>
 <section aria-label="More about the creator" class="about-extra">
 <div class="about-section-heading">
@@ -78,8 +78,20 @@
 <h3 data-i18n="favoritesTitle">Worlds I like</h3>
 <p data-i18n="favoritesText">Some of the universes and games I keep coming back to:</p>
 <div aria-label="Favorite games and universes" class="about-favorites-list">
+<a class="about-favorite-link" href="universe.html?game=dishonored"><span class="about-favorite-icon" data-game-art="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/205100/library_600x900.jpg"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🗡️</span></span><span>Dishonored</span><span class="about-favorite-platform">STEAM</span></a>
+<a class="about-favorite-link" href="universe.html?game=metro"><span class="about-favorite-icon" data-game-art="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/286690/library_600x900.jpg"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🚇</span></span><span>Metro</span><span class="about-favorite-platform">STEAM</span></a>
 <a class="about-favorite-link" href="universe.html?game=horizon-zero-dawn"><span class="about-favorite-icon" data-game-art="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1151640/library_600x900.jpg"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🏹</span></span><span>Horizon Zero Dawn</span><span class="about-favorite-platform">STEAM</span></a>
 <a class="about-favorite-link" href="universe.html?game=horizon-forbidden-west"><span class="about-favorite-icon" data-game-art="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2420110/library_600x900.jpg"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🌄</span></span><span>Horizon Forbidden West</span><span class="about-favorite-platform">STEAM</span></a>
+<a class="about-favorite-link" href="universe.html?game=tomb-raider"><span class="about-favorite-icon" data-game-art="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/203160/library_600x900.jpg"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🧭</span></span><span>Tomb Raider</span><span class="about-favorite-platform">STEAM</span></a>
+<a class="about-favorite-link" href="universe.html?game=undertale"><span class="about-favorite-icon" data-game-art="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/391540/library_600x900.jpg"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">❤️</span></span><span>Undertale</span><span class="about-favorite-platform">STEAM</span></a>
+<a class="about-favorite-link" href="universe.html?game=portal"><span class="about-favorite-icon" data-game-art="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400/library_600x900.jpg"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🌀</span></span><span>Portal</span><span class="about-favorite-platform">STEAM</span></a>
+<a class="about-favorite-link" href="universe.html?game=murder-drones"><span class="about-favorite-icon"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🤖</span></span><span>Murder Drones</span><span class="about-favorite-platform">WEB</span></a>
+<a class="about-favorite-link" href="universe.html?game=demon-slayer"><span class="about-favorite-icon" data-game-art="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1490890/library_600x900.jpg"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">⚔️</span></span><span>Demon Slayer</span><span class="about-favorite-platform">STEAM</span></a>
+<a class="about-favorite-link" href="universe.html?game=doors"><span class="about-favorite-icon" data-roblox-place="6516141723"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🚪</span></span><span>DOORS</span><span class="about-favorite-platform">ROBLOX</span></a>
+<a class="about-favorite-link" href="universe.html?game=foundation"><span class="about-favorite-icon" data-roblox-place="18186775539"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🏗️</span></span><span>FOUNDATION</span><span class="about-favorite-platform">ROBLOX</span></a>
+<a class="about-favorite-link" href="universe.html?game=grace"><span class="about-favorite-icon" data-roblox-place="138837502355157"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">👁️</span></span><span>Grace</span><span class="about-favorite-platform">ROBLOX</span></a>
+<a class="about-favorite-link" href="universe.html?game=fisch"><span class="about-favorite-icon" data-roblox-place="16732694052"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">🎣</span></span><span>Fisch</span><span class="about-favorite-platform">ROBLOX</span></a>
+<a class="about-favorite-link" href="universe.html?game=growth-of-giggle-rp"><span class="about-favorite-icon"><img alt="" decoding="async" loading="lazy"/><span aria-hidden="true" class="about-favorite-fallback">😄</span></span><span>Growth of Giggle RP</span><span class="about-favorite-platform">YOUTUBE</span></a>
 </div>
 </article>
 </div>
@@ -143,7 +155,7 @@
   })();
   </script>
 <script src="site-config.js?v=2"></script><script src="creator-console.js?v=18"></script>
-<script src="header-avatar.js?v=4"></script>
+<script src="header-avatar.js?v=4"></script><script src="site-menu.js?v=1"></script>
 <script src="character-data.js?v=1"></script><script defer="" src="character-list.js?v=1"></script>
 <script defer="" src="game-art.js?v=10"></script>
 <script defer="" src="music-player.js?v=1"></script>

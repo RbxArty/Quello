@@ -1,0 +1,12 @@
+/* Copyright (c) 2026 Quello. All rights reserved. */
+/* Quello — styles for the links injected by site-menu.js into the shared
+   .side-menu drawer (whose own box/slide/overlay rules already live in
+   style.css, loaded on every page). Self-contained on purpose: most pages
+   that need this drawer (about, terms, privacy, global-leaderboard*) do not
+   load auth.css, so these rules do not reuse its .side-action family. */
+.site-menu-brand-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+.qsm-label{padding:4px 4px 6px;color:var(--text-4);font-size:10px;font-weight:800;letter-spacing:.12em}
+.qsm-link{width:100%;min-height:44px;padding:10px 12px;border-radius:9px;display:flex;align-items:center;gap:11px;color:var(--text-3);font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .16s ease,color .16s ease}
+.qsm-link:hover,.qsm-link:focus-visible{background:var(--surface-hover,var(--surface-2));color:var(--text-strong);outline:none}
+.qsm-icon{width:22px;display:inline-flex;justify-content:center;flex:0 0 22px}
+@media(max-width:600px){.qsm-link{min-height:46px}}
