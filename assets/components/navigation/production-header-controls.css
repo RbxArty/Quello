@@ -88,3 +88,21 @@
 :root[data-theme="light"] :where(.theme-toggle,.q-account-theme):hover{
   box-shadow:0 8px 24px rgba(94,76,194,.14),inset 0 1px 0 rgba(255,255,255,.82);
 }
+
+/* Several legacy per-page sheets (about.css, legal.css, character.css,
+   theme.css) each hardcode their own .theme-toggle width/height/radius —
+   38px here, 40px there, two different border-radius values — so the
+   button's size visibly differs from page to page. Same fix as the
+   header-language-button override above: make the shared production size
+   authoritative everywhere, without touching the legacy sheets themselves. */
+.theme-toggle,.q-account-theme{
+  width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;
+  border-radius:12px!important;
+}
+@media(max-width:620px){
+  .theme-toggle,.q-account-theme{
+    width:38px!important;height:38px!important;
+    min-width:38px!important;min-height:38px!important;
+  }
+}

@@ -160,4 +160,12 @@
 <script defer="" src="game-art.js?v=10"></script>
 <script defer="" src="music-player.js?v=1"></script>
 <script src="sheet-select.js?v=2"></script>
+<script>
+/* about.html reuses the "aboutTheme" id that universe.html's own script
+   (universe.js) normally wires up — but about.html doesn't load universe.js,
+   so the button had no click handler at all. theme-switch.js (QThemeSwitch)
+   is already loaded here and already handles persistence + icon state;
+   this just connects the click to it, the same one line universe.js uses. */
+(function(){var btn=document.getElementById('aboutTheme');if(btn&&!btn.dataset.qThemeWired){btn.dataset.qThemeWired='1';btn.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';if(window.QThemeSwitch){window.QThemeSwitch.set(next,btn);}else{document.documentElement.dataset.theme=next;try{localStorage.setItem('quello-theme',next);}catch(e){}}});}})();
+</script>
 </body></html>
