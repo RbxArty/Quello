@@ -10,13 +10,13 @@
   'use strict';
 
   // Pages anyone can open without signing in.
-  var OPEN = ['login.html', 'dashboard.html', 'about.html', 'privacy.html', 'terms.html', 'global-leaderboard.html'];
+  var OPEN = ['login.html', 'dashboard.html', 'about.html', 'privacy.html', 'terms.html', 'global-leaderboard.html', 'global-leaderboard-creators.html', 'global-leaderboard-responders.html', 'global-leaderboard-streaks.html'];
   var TOKEN_KEY = 'quello-dash-token';
   var AFTER_KEY = 'quello-after-login';
   var GUEST_KEY = 'quello-guest';   // set by "Continue without signing in" on login.html (this tab only)
 
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  if (file.indexOf('.') === -1) file = 'index.html';   // "/", "/Quello-website/" -> index.html
+  if (file.indexOf('.') === -1) file = 'index.html';   // "/", "/Quello/" -> index.html
   if (OPEN.indexOf(file) !== -1) return;
 
   function signedIn() {

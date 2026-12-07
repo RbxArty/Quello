@@ -41,7 +41,6 @@
     document.documentElement.lang = l;
     document.title = u[DOC + '_title'];
     document.querySelectorAll('[data-i18n]').forEach(function (n) { if (u[n.dataset.i18n] != null) n.textContent = u[n.dataset.i18n]; });
-    [['legalDocsBtn', 'docs'], ['legalDashBtn', 'dash']].forEach(function (x) { var n = $(x[0]); n.setAttribute('aria-label', u[x[1]]); n.title = u[x[1]]; });
     $('legalTitle').textContent = u[DOC];
     $('legalLead').textContent = u[DOC + '_lead'];
     $('legalContact').textContent = u.contact;
