@@ -27,7 +27,7 @@
 <title>Quello — Your Question of the Day Bot</title>
 <script>(function(){try{var t=localStorage.getItem("quello-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
 <script src="login-gate.js?v=3"></script>
-<script src="theme-switch.js?v=2"></script>
+<script src="theme-switch.js?v=4"></script>
 <link as="font" crossorigin="" href="fonts/TwemojiCountryFlags.woff2" rel="preload" type="font/woff2"/>
 <link href="style.css?v=8" rel="stylesheet"/>
 <link href="quello-avatar.webp" rel="icon" type="image/png"/>
@@ -1471,6 +1471,10 @@ html{overflow-x:clip;touch-action:pan-y pinch-zoom}
       try{ localStorage.setItem('quello-theme', theme); }catch(e){}
       if(after) after();
     }
+    // This page has its own theme handler (including the particle effect).
+    // Mark it as wired so theme-switch.js does not attach a second handler,
+    // which would toggle dark -> light -> dark in one click.
+    if (themeToggle) themeToggle.dataset.qThemeWired = '1';
     themeToggle?.addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
       setTheme(next, themeToggle, () => burstFrom(themeToggle, next === 'light' ? ['☀️','✨','🌤️'] : ['🌙','⭐','✨'], 10, .7));
