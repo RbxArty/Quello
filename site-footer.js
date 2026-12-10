@@ -13,14 +13,14 @@
   'use strict';
 
   var L = {
-    en: { rights: 'All rights reserved.', docs: 'Documentation', terms: 'Terms of Service', privacy: 'Privacy Policy', license: 'License', twemoji: 'Emoji art: Twemoji © X/Twitter and contributors, CC BY 4.0.' },
-    ru: { rights: 'Все права защищены.', docs: 'Документация', terms: 'Условия использования', privacy: 'Конфиденциальность', license: 'Лицензия', twemoji: 'Эмодзи-графика: Twemoji © X/Twitter и участники, CC BY 4.0.' },
-    de: { rights: 'Alle Rechte vorbehalten.', docs: 'Dokumentation', terms: 'Nutzungsbedingungen', privacy: 'Datenschutz', license: 'Lizenz', twemoji: 'Emoji-Grafik: Twemoji © X/Twitter und Mitwirkende, CC BY 4.0.' },
-    fr: { rights: 'Tous droits réservés.', docs: 'Documentation', terms: "Conditions d'utilisation", privacy: 'Confidentialité', license: 'Licence', twemoji: 'Émojis : Twemoji © X/Twitter et contributeurs, CC BY 4.0.' },
-    it: { rights: 'Tutti i diritti riservati.', docs: 'Documentazione', terms: 'Termini di servizio', privacy: 'Privacy', license: 'Licenza', twemoji: 'Emoji: Twemoji © X/Twitter e contributori, CC BY 4.0.' }
+    en: { rights: 'All rights reserved.', home: 'Home', terms: 'Terms of Service', privacy: 'Privacy Policy', license: 'License', twemoji: 'Emoji art: Twemoji © X/Twitter and contributors, CC BY 4.0.' },
+    ru: { rights: 'Все права защищены.', home: 'Главная', terms: 'Условия использования', privacy: 'Конфиденциальность', license: 'Лицензия', twemoji: 'Эмодзи-графика: Twemoji © X/Twitter и участники, CC BY 4.0.' },
+    de: { rights: 'Alle Rechte vorbehalten.', home: 'Startseite', terms: 'Nutzungsbedingungen', privacy: 'Datenschutz', license: 'Lizenz', twemoji: 'Emoji-Grafik: Twemoji © X/Twitter und Mitwirkende, CC BY 4.0.' },
+    fr: { rights: 'Tous droits réservés.', home: 'Home', terms: "Conditions d'utilisation", privacy: 'Confidentialité', license: 'Licence', twemoji: 'Émojis : Twemoji © X/Twitter et contributeurs, CC BY 4.0.' },
+    it: { rights: 'Tutti i diritti riservati.', home: 'Home', terms: 'Termini di servizio', privacy: 'Privacy', license: 'Licenza', twemoji: 'Emoji: Twemoji © X/Twitter e contributori, CC BY 4.0.' }
   };
   var LINKS = [
-    { key: 'docs', href: 'index.html#home', icon: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z' },
+    { key: 'home', href: 'index.html', icon: 'M3 10.5 12 3l9 7.5 M5 10v11h14V10 M9 21v-6h6v6' },
     { key: 'terms', href: 'terms.html', icon: 'm16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z M7 21h10 M12 3v18 M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2' },
     { key: 'privacy', href: 'privacy.html', icon: 'M3 11h18v11H3z M7 11V7a5 5 0 0 1 10 0v4' },
     { key: 'license', href: 'LICENSE', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8' }
@@ -55,7 +55,6 @@
 
   /* ---- 1) shared footer (only where the page has none) ---- */
   function buildFooter() {
-    if (document.querySelector('footer')) return; // index / legal pages keep their own
     var style = document.createElement('style');
     style.textContent =
       '.site-footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 34px;color:var(--text-4);font-size:12px}' +
@@ -67,7 +66,14 @@
       '.site-footer nav a:hover{color:var(--text-strong);text-decoration:underline}' +
       '.site-footer nav svg{width:15px;height:15px;flex:none}' +
       '.site-footer-credits{display:block;width:min(1160px,calc(100% - 36px));margin:13px auto 0;color:var(--text-4);font-size:11px;line-height:1.6}' +
-      '@media(max-width:620px){.site-footer{margin-top:34px;padding:20px 0 26px}.site-footer-inner{flex-direction:column;align-items:flex-start}}';
+      '@media(max-width:620px){.site-footer{margin-top:34px;padding:20px 0 26px}.site-footer-inner{flex-direction:column;align-items:flex-start}}' +
+      // unified back buttons on every page
+      '.quello-back-nav{margin:0 0 16px}' +
+      'a.q-account-back,a.about-back,a.universe-back,a.global-board-back,.quello-back-nav a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--text);font:600 13px var(--font-ui,Arial,sans-serif);text-decoration:none;transition:transform .18s,border-color .18s,background .18s}' +
+      'a.q-account-back:hover,a.about-back:hover,.quello-back-nav a:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--surface-hover);text-decoration:none}' +
+      // header action containers never stick together
+      '.about-nav-actions,.legal-nav-actions,.global-board-actions{display:flex;align-items:center;gap:9px}' +
+      '.header-tools{display:flex;align-items:center;gap:9px}';
     document.head.appendChild(style);
 
     var t = L[lang()];
@@ -132,8 +138,8 @@
   }
 
   function ensureThemeToggle() {
-    if (document.getElementById('themeToggle')) return;
-    var actions = document.querySelector('.about-nav-actions, .legal-nav-actions');
+    if (document.getElementById('themeToggle') || document.querySelector('.theme-toggle')) return;
+    var actions = document.querySelector('.about-nav-actions, .legal-nav-actions, .global-board-actions, .header-tools, .q-account-actions');
     if (!actions) return;
     var button = document.createElement('button');
     button.type = 'button';

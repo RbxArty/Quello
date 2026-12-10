@@ -97,10 +97,7 @@ html{overflow-x:clip;touch-action:pan-y pinch-zoom}
 <button aria-controls="sideMenu" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" id="menuToggle" type="button">☰</button>
 <a class="brand" href="#home"><img alt="Quello bot avatar" class="brand-avatar" decoding="async" fetchpriority="high" loading="eager" src="quello-avatar.webp"/> <span>Quello</span></a>
 <div class="header-tools">
-<button aria-label="Toggle light / dark theme" class="theme-toggle" id="themeToggle" title="Theme" type="button">
-<svg aria-hidden="true" class="icon-moon" viewbox="0 0 24 24"><path d="M20.6 14.4A8.6 8.6 0 0 1 9.6 3.4a.7.7 0 0 0-.9-.9 9.9 9.9 0 1 0 12.8 12.8.7.7 0 0 0-.9-.9Z" fill="currentColor"></path></svg>
-<svg aria-hidden="true" class="icon-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="currentColor" r="4.6"></circle><g stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></g></svg>
-</button>
+
 <div class="header-language" id="headerLanguage">
 <button aria-expanded="false" aria-haspopup="listbox" class="header-language-button" id="headerLanguageButton" type="button">
 <span class="flag" id="headerLanguageFlag">🇬🇧</span>
@@ -114,7 +111,10 @@ html{overflow-x:clip;touch-action:pan-y pinch-zoom}
 <button data-header-language="fr" role="option" type="button"><span class="flag">🇫🇷</span> <span>Français</span></button>
 <button data-header-language="it" role="option" type="button"><span class="flag">🇮🇹</span> <span>Italiano</span></button>
 </div>
-</div>
+</div> <button aria-label="Toggle light / dark theme" class="theme-toggle" id="themeToggle" title="Theme" type="button">
+<svg aria-hidden="true" class="icon-moon" viewbox="0 0 24 24"><path d="M20.6 14.4A8.6 8.6 0 0 1 9.6 3.4a.7.7 0 0 0-.9-.9 9.9 9.9 0 1 0 12.8 12.8.7.7 0 0 0-.9-.9Z" fill="currentColor"></path></svg>
+<svg aria-hidden="true" class="icon-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="currentColor" r="4.6"></circle><g stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></g></svg>
+</button>
 </div>
 </div>
 </nav>
@@ -140,7 +140,7 @@ html{overflow-x:clip;touch-action:pan-y pinch-zoom}
 <div class="menu-overlay" id="menuOverlay"></div>
 <aside aria-hidden="true" class="side-menu" id="sideMenu">
 <div class="side-menu-head">
-<div class="side-brand"><img alt="Quello bot avatar" decoding="async" loading="lazy" src="quello-avatar.webp"/><div><strong>Quello</strong><small data-i18n="menu_subtitle">Your Question of the Day bot</small></div></div>
+<div class="side-brand"><img alt="Quello bot avatar" decoding="async" loading="lazy" src="quello-avatar.webp"/><div><strong>Quello</strong><small data-i18n="menu_subtitle">Your Question of the Day bot</small></div></div> 
 <button aria-label="Close navigation" class="menu-close" id="menuClose" type="button">×</button>
 </div>
 <div class="side-menu-links">
@@ -628,7 +628,7 @@ html{overflow-x:clip;touch-action:pan-y pinch-zoom}
 </section>
 <div class="notice" id="privacyNotice"><strong data-i18n="privacy_first">Privacy first.</strong> <span data-i18n="privacy_text">Quello processes Discord and QOTD information needed for its features, including server configuration, QOTD history, normal logs, and detailed interaction audit records.</span> <a data-i18n="privacy_link" href="privacy.html">Read the Privacy Policy.</a></div>
 </main>
-<footer>Quello • <span data-i18n="footer_text">Questions for better conversations.</span><small class="footer-credits">© 2026 Quello. All rights reserved. <a href="LICENSE">LICENSE</a> · Flag emoji: <a href="https://github.com/twitter/twemoji" rel="noopener noreferrer" target="_blank">Twemoji</a> © Twitter, Inc. and contributors, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a></small></footer>
+
 <script>
     const translations = {
       en: {hero_kicker_subtitle:'Your Question of the Day',hero_card_app_subtitle:'Question of the Day',hero_card_label:'QUESTION OF THE DAY',hero_reply_thread:'↩ Reply in thread',hero_react:'React',hero_next_aria:'Show another example question',hero_next_title:'Show another question',hero_caption:'Preview a new question',hero_hint:'Tap ↻ to explore',hero_feature_commands:'Explore commands',hero_feature_commands_desc:'Find the right tool fast',hero_feature_preview:'Preview your QOTD',hero_feature_preview_desc:'Build a message before posting',hero_feature_setup:'Simple setup',hero_feature_setup_desc:'Get your server ready',hero_feature_extras:'Discover extras',hero_feature_extras_desc:'Tips, questions and secrets',nav_home:'Home',nav_commands:'Commands',nav_playground:'Playground',nav_builder:'QOTD Builder',nav_guide:'Guide',nav_changelog:'Changelog',nav_community:'Community',
@@ -1588,5 +1588,5 @@ html{overflow-x:clip;touch-action:pan-y pinch-zoom}
 <script defer="" src="changelog-dates.js?v=1"></script>
 <script src="header-avatar.js?v=4"></script>
 <script src="sheet-select.js?v=2"></script>
-</body>
+<script src="site-footer.js?v=1"></script></body>
 </html>
