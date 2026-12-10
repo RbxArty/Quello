@@ -1,0 +1,54 @@
+/* Copyright (c) 2026 Quello. All rights reserved. */
+/* achievements.css — Achievements page: banner cards, rarity badges and
+   progress bars on the shared account-page foundation (account-pages.css). */
+.achievements-shell{max-width:980px}
+.achievements-hero #achIntro{max-width:640px}
+.achievements-hero #achStatus:empty{display:none}
+
+/* ---- stats strip (same look as the public profile page) ---- */
+.ach-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.ach-stat{padding:20px 18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:center;box-shadow:var(--shadow-card);min-width:0}
+.ach-stat strong{display:block;color:var(--text-strong);font-size:clamp(1.4rem,4vw,2.1rem);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ach-stat span{display:block;margin-top:6px;color:var(--text-3);font-size:13px}
+.ach-stat em{font-style:normal;color:var(--text-4);font-size:.72em;font-weight:700}
+
+/* ---- sign-in call to action ---- */
+.ach-signin{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px;padding:20px 22px}
+.ach-signin p{margin:0;color:var(--text-2);font-size:14px;line-height:1.6}
+.ach-signin .q-account-button{flex:none}
+
+/* ---- category tabs ---- */
+.ach-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+.ach-tab{min-height:38px;padding:8px 15px;border:1px solid var(--line-strong);border-radius:11px;background:var(--surface);color:var(--text-2);font:700 13px var(--font-ui,Arial,sans-serif);cursor:pointer;transition:border-color .16s,background .16s,color .16s,transform .16s}
+.ach-tab:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--text-strong)}
+.ach-tab[aria-pressed="true"]{border-color:transparent;background:var(--brand-gradient,linear-gradient(110deg,#7541d8,#c43c9b 72%,#d9364b));color:#fff;box-shadow:0 6px 18px var(--brand-glow,rgba(139,92,246,.22))}
+
+/* ---- cards grid ---- */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px}
+.ach-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-card);overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.ach-card:hover{transform:translateY(-3px);border-color:var(--line-hover)}
+.ach-card.is-unlocked{border-color:color-mix(in srgb,var(--ach-accent,#8b5cf6) 45%,var(--line));box-shadow:0 10px 30px color-mix(in srgb,var(--ach-accent,#8b5cf6) 16%,transparent)}
+.ach-banner{position:relative;background:#07070f;display:block}
+.ach-banner img{display:block;width:100%;aspect-ratio:1160/352;object-fit:cover}
+.ach-banner .ach-missing{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:34px}
+.ach-body{display:flex;flex-direction:column;gap:9px;padding:15px 17px 17px;flex:1}
+.ach-body h3{margin:0;color:var(--text-strong);font-size:16px;letter-spacing:-.01em}
+.ach-body .ach-desc{margin:0;color:var(--text-3);font-size:13px;line-height:1.55;flex:1}
+.ach-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ach-rarity{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border:1px solid color-mix(in srgb,var(--ach-accent,#8b5cf6) 45%,transparent);background:color-mix(in srgb,var(--ach-accent,#8b5cf6) 12%,transparent);color:color-mix(in srgb,var(--ach-accent,#8b5cf6) 78%,var(--text-strong))}
+.ach-rarity .dot{width:7px;height:7px;border-radius:50%;background:var(--ach-accent,#8b5cf6)}
+.ach-state{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text-4)}
+.ach-card.is-unlocked .ach-state{color:color-mix(in srgb,var(--ach-accent,#8b5cf6) 80%,var(--text-strong))}
+.ach-date{color:var(--text-4);font-size:12px}
+.ach-progress{display:flex;align-items:center;gap:10px}
+.ach-progress .track{position:relative;flex:1;height:7px;border-radius:6px;background:var(--surface-sunken,var(--surface-2));border:1px solid var(--line);overflow:hidden}
+.ach-progress .fill{position:absolute;inset:0;width:0;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--ach-accent,#8b5cf6) 55%,transparent),var(--ach-accent,#8b5cf6));transition:width .5s ease}
+.ach-progress .value{color:var(--text-3);font-size:12px;font-variant-numeric:tabular-nums;flex:none}
+.ach-pending{color:var(--text-4);font-size:12px;font-style:italic}
+.ach-empty{color:var(--text-3);padding:22px 0;margin:0}
+
+@media(max-width:620px){
+  .ach-stats{grid-template-columns:1fr}
+  .ach-grid{grid-template-columns:1fr}
+  .ach-signin{padding:16px 18px}
+}

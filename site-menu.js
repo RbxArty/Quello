@@ -31,19 +31,19 @@
 
   var L = {
     en: { open: 'Open menu', close: 'Close menu', nav: 'NAVIGATION', docs: 'Documentation', dash: 'Dashboard',
-      quello: 'QUELLO', about: 'About the Creator', feedback: 'Feedback Center', discovery: 'Server Discovery',
+      quello: 'QUELLO', about: 'About the Creator', feedback: 'Feedback Center', discovery: 'Server Discovery', ach: 'Achievements',
       legal: 'LEGAL', terms: 'Terms of Service', privacy: 'Privacy Policy' },
     ru: { open: 'Открыть меню', close: 'Закрыть меню', nav: 'НАВИГАЦИЯ', docs: 'Документация', dash: 'Панель управления',
-      quello: 'QUELLO', about: 'О создателе', feedback: 'Центр отзывов', discovery: 'Поиск серверов',
+      quello: 'QUELLO', about: 'О создателе', feedback: 'Центр отзывов', discovery: 'Поиск серверов', ach: 'Достижения',
       legal: 'ПРАВОВАЯ ИНФОРМАЦИЯ', terms: 'Условия использования', privacy: 'Политика конфиденциальности' },
     de: { open: 'Menü öffnen', close: 'Menü schließen', nav: 'NAVIGATION', docs: 'Dokumentation', dash: 'Dashboard',
-      quello: 'QUELLO', about: 'Über den Ersteller', feedback: 'Feedback-Center', discovery: 'Server entdecken',
+      quello: 'QUELLO', about: 'Über den Ersteller', feedback: 'Feedback-Center', discovery: 'Server entdecken', ach: 'Erfolge',
       legal: 'RECHTLICHES', terms: 'Nutzungsbedingungen', privacy: 'Datenschutzrichtlinie' },
     fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', nav: 'NAVIGATION', docs: 'Documentation', dash: 'Tableau de bord',
-      quello: 'QUELLO', about: 'À propos du créateur', feedback: 'Centre de retours', discovery: 'Découverte de serveurs',
+      quello: 'QUELLO', about: 'À propos du créateur', feedback: 'Centre de retours', discovery: 'Découverte de serveurs', ach: 'Succès',
       legal: 'MENTIONS LÉGALES', terms: "Conditions d'utilisation", privacy: 'Politique de confidentialité' },
     it: { open: 'Apri il menu', close: 'Chiudi il menu', nav: 'NAVIGAZIONE', docs: 'Documentazione', dash: 'Dashboard',
-      quello: 'QUELLO', about: 'Info sul creatore', feedback: 'Centro feedback', discovery: 'Scopri i server',
+      quello: 'QUELLO', about: 'Info sul creatore', feedback: 'Centro feedback', discovery: 'Scopri i server', ach: 'Traguardi',
       legal: 'NOTE LEGALI', terms: 'Termini di servizio', privacy: 'Informativa sulla privacy' }
   };
 
@@ -116,6 +116,7 @@
         '<a class="qsm-link" href="about.html"><span class="qsm-icon" aria-hidden="true">✦</span><span>' + esc(t.about) + '</span></a>' +
         '<a class="qsm-link" href="feedback.html"><span class="qsm-icon" aria-hidden="true">✉</span><span>' + esc(t.feedback) + '</span></a>' +
         '<a class="qsm-link" href="server-discovery.html"><span class="qsm-icon" aria-hidden="true">⌕</span><span>' + esc(t.discovery) + '</span></a>' +
+        '<a class="qsm-link" href="achievements.html"><span class="qsm-icon" aria-hidden="true">🏆</span><span>' + esc(t.ach) + '</span></a>' +
         '<div class="side-divider"></div>' +
         '<div class="qsm-label">' + esc(t.legal) + '</div>' +
         '<a class="qsm-link" href="terms.html"><span class="qsm-icon" aria-hidden="true">§</span><span>' + esc(t.terms) + '</span></a>' +
@@ -141,7 +142,7 @@
       var labels = aside.querySelectorAll('.qsm-label');
       var keys = ['nav', 'quello', 'legal'];
       labels.forEach(function (el, i) { if (keys[i]) el.textContent = tt[keys[i]]; });
-      var map = [['docs', 0], ['dash', 1], ['about', 2], ['feedback', 3], ['discovery', 4], ['terms', 5], ['privacy', 6]];
+      var map = [['docs', 0], ['dash', 1], ['about', 2], ['feedback', 3], ['discovery', 4], ['ach', 5], ['terms', 6], ['privacy', 7]];
       var links = aside.querySelectorAll('.qsm-link span:last-child');
       map.forEach(function (pair) { if (links[pair[1]]) links[pair[1]].textContent = tt[pair[0]]; });
     });
