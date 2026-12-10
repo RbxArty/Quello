@@ -188,3 +188,21 @@
 .creator-fab:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 @media(max-width:620px){.creator-fab{right:14px;bottom:14px;min-width:48px;min-height:48px;border-radius:15px}}
 @media(prefers-reduced-motion:reduce){.creator-fab{transition:none}}
+
+
+/* Announcement message preview */
+.creator-console-overlay .creator-message-preview { margin:14px 0; padding:14px; border:1px solid var(--line); border-radius:14px; background:color-mix(in srgb,var(--surface-2) 88%,transparent); }
+.creator-console-overlay .creator-message-preview[hidden] { display:none !important; }
+.creator-console-overlay .creator-message-preview h4 { margin:0 0 10px; color:var(--text-strong); }
+.creator-console-overlay .creator-message-preview-card { position:relative; min-width:0; padding:12px 14px; border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:8px; background:var(--surface); color:var(--text-2); overflow:hidden; overflow-wrap:anywhere; white-space:pre-wrap; }
+.creator-console-overlay .creator-message-preview-title { margin:0 0 8px; color:var(--text-strong); font-weight:700; font-size:1.05rem; }
+.creator-console-overlay .creator-message-preview-author { margin:0 0 8px; color:var(--text-strong); font-size:.9rem; font-weight:600; }
+.creator-console-overlay .creator-message-preview-description { line-height:1.55; }
+.creator-console-overlay .creator-message-preview-link { margin-top:8px; color:var(--accent); font-size:.85rem; }
+.creator-console-overlay .creator-message-preview-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:10px; margin-top:12px; }
+.creator-console-overlay .creator-message-preview-field { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.creator-console-overlay .creator-message-preview-field.is-inline { grid-column:span 1; }
+.creator-console-overlay .creator-message-preview-field strong { color:var(--text-strong); }
+.creator-console-overlay .creator-message-preview-image { display:block; max-width:100%; max-height:320px; object-fit:contain; object-position:left; margin-top:12px; border-radius:8px; }
+.creator-console-overlay .creator-message-preview-thumbnail { display:block; max-width:min(100%,160px); max-height:160px; object-fit:contain; margin-top:10px; border-radius:8px; }
+.creator-console-overlay .creator-message-preview-footer { margin-top:12px; padding-top:8px; border-top:1px solid var(--line); color:var(--text-2); font-size:.82rem; }

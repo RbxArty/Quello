@@ -31,7 +31,7 @@
       sub:'Private workspace · Quello ecosystem',
       overview:'System Overview', ownerActions:'Owner Actions',
       developerTeamActions:'Developer Actions',
-      announcements:'Announcements', newAnnouncement:'New announcement', editAnnouncement:'Edit announcement', titleField:'Title', descriptionField:'Description', colorField:'Embed color (optional)', urlField:'Link URL (optional)', imageField:'Image URL (optional)', thumbnailField:'Thumbnail URL (optional)', authorField:'Author (optional)', footerField:'Footer (optional)', extraFields:'Additional fields', addField:'Add field', fieldName:'Field name', fieldValue:'Field value', inlineField:'Inline', publishAnnouncement:'Publish to configured servers', saveChanges:'Save changes', cancelEdit:'Cancel', edit:'Edit', delete:'Delete', noAnnouncements:'No announcements yet.', confirmDelete:'Delete this announcement from every server where it was published?', announcementPublished:'Announcement published. Sent: {sent}; failed: {failed}; skipped: {skipped}.', announcementUpdated:'Announcement updated on {updated} servers; {failed} failed.', announcementDeleted:'Announcement deleted from {deleted} servers.', announcementPartialDelete:'Some copies could not be deleted. Fix permissions and retry.', optionalChannelNote:'Only servers with an Announcement Channel configured receive announcements.',
+      announcements:'Announcements', newAnnouncement:'New announcement', editAnnouncement:'Edit announcement', titleField:'Title', descriptionField:'Description', colorField:'Embed color (optional)', urlField:'Link URL (optional)', imageField:'Image URL (optional)', thumbnailField:'Thumbnail URL (optional)', authorField:'Author (optional)', footerField:'Footer (optional)', extraFields:'Additional fields', addField:'Add field', fieldName:'Field name', fieldValue:'Field value', inlineField:'Inline', publishAnnouncement:'Publish to configured servers', previewMessage:'Preview message', hidePreview:'Hide preview', saveChanges:'Save changes', cancelEdit:'Cancel', edit:'Edit', delete:'Delete', noAnnouncements:'No announcements yet.', confirmDelete:'Delete this announcement from every server where it was published?', announcementPublished:'Announcement published. Sent: {sent}; failed: {failed}; skipped: {skipped}.', announcementUpdated:'Announcement updated on {updated} servers; {failed} failed.', announcementDeleted:'Announcement deleted from {deleted} servers.', announcementPartialDelete:'Some copies could not be deleted. Fix permissions and retry.', optionalChannelNote:'Only servers with an Announcement Channel configured receive announcements.',
       appearance:'Appearance Lab',
       developer:'Developer Tools',
       localization:'Localization Lab',
@@ -661,7 +661,7 @@
       const inline = el('input'); inline.type = 'checkbox'; inline.checked = !!item.inline;
       inlineLabel.append(inline, el('span', '', tr('inlineField')));
       const remove = el('button', 'creator-secondary', '×'); remove.type = 'button'; remove.setAttribute('aria-label', tr('delete'));
-      remove.addEventListener('click', () => { row.remove(); const index = fieldRows.indexOf(row); if (index >= 0) fieldRows.splice(index, 1); });
+      remove.addEventListener('click', () => { row.remove(); const index = fieldRows.indexOf(row); if (index >= 0) fieldRows.splice(index, 1); if (typeof updatePreview === 'function' && previewBox && !previewBox.hidden) updatePreview(); });
       row.append(name, value, inlineLabel, remove);
       fieldRows.push(row); fieldsBox.append(row);
     };
@@ -669,7 +669,73 @@
     const addField = el('button', 'creator-secondary', tr('addField')); addField.type = 'button'; addField.addEventListener('click', () => addFieldRow());
     fieldsBox.append(addField); form.append(fieldsBox);
 
+    const previewBox = el('section', 'creator-message-preview');
+    previewBox.hidden = true;
+    previewBox.setAttribute('aria-live', 'polite');
+    const previewHeading = el('h4', '', tr('previewMessage'));
+    const previewCard = el('div', 'creator-message-preview-card');
+    previewBox.append(previewHeading, previewCard);
+    const updatePreview = () => {
+      previewCard.replaceChildren();
+      const colorText = controls.color.value.trim();
+      const colorMatch = colorText.match(/^#?([0-9a-f]{6})$/i);
+      previewCard.style.borderLeftColor = colorMatch ? '#' + colorMatch[1] : 'var(--accent)';
+      const authorText = controls.author.value.trim();
+      if (authorText) previewCard.append(el('div', 'creator-message-preview-author', authorText));
+      const titleText = controls.title.value.trim();
+      if (titleText) previewCard.append(el('div', 'creator-message-preview-title', titleText));
+      const descriptionText = controls.description.value.trim();
+      if (descriptionText) previewCard.append(el('div', 'creator-message-preview-description', descriptionText));
+      const urlText = controls.url.value.trim();
+      if (urlText) {
+        const link = el('div', 'creator-message-preview-link', urlText);
+        previewCard.append(link);
+      }
+      const validFields = fieldRows.map(row => {
+        const inputs = row.querySelectorAll('input,textarea');
+        return { name: inputs[0].value.trim(), value: inputs[1].value.trim(), inline: inputs[2].checked };
+      }).filter(item => item.name || item.value);
+      if (validFields.length) {
+        const grid = el('div', 'creator-message-preview-fields');
+        validFields.forEach(item => {
+          const field = el('div', 'creator-message-preview-field');
+          if (item.name) field.append(el('strong', '', item.name));
+          if (item.value) field.append(el('span', '', item.value));
+          if (item.inline) field.classList.add('is-inline');
+          grid.append(field);
+        });
+        previewCard.append(grid);
+      }
+      const imageText = controls.image.value.trim();
+      if (imageText) {
+        try { const imageUrl = new URL(imageText); if (['http:', 'https:'].includes(imageUrl.protocol)) {
+          const image = el('img', 'creator-message-preview-image'); image.src = imageUrl.href; image.alt = ''; image.loading = 'lazy'; image.referrerPolicy = 'no-referrer'; previewCard.append(image);
+        } } catch (_) {}
+      }
+      const thumbnailText = controls.thumbnail.value.trim();
+      if (thumbnailText) {
+        try { const imageUrl = new URL(thumbnailText); if (['http:', 'https:'].includes(imageUrl.protocol)) {
+          const image = el('img', 'creator-message-preview-thumbnail'); image.src = imageUrl.href; image.alt = ''; image.loading = 'lazy'; image.referrerPolicy = 'no-referrer'; previewCard.append(image);
+        } } catch (_) {}
+      }
+      const footerText = controls.footer.value.trim();
+      if (footerText) previewCard.append(el('div', 'creator-message-preview-footer', footerText));
+      if (!previewCard.childNodes.length) previewCard.append(el('div', 'creator-muted', 'Enter a title or description to preview the message.'));
+    };
+    Object.values(controls).forEach(control => control.addEventListener('input', () => { if (!previewBox.hidden) updatePreview(); }));
+    form.append(previewBox);
+
     const actions = el('div', 'creator-button-row');
+    const previewButton = el('button', 'creator-secondary', tr('previewMessage'));
+    previewButton.type = 'button';
+    previewButton.setAttribute('aria-expanded', 'false');
+    previewButton.addEventListener('click', () => {
+      previewBox.hidden = !previewBox.hidden;
+      previewButton.textContent = previewBox.hidden ? tr('previewMessage') : tr('hidePreview');
+      previewButton.setAttribute('aria-expanded', String(!previewBox.hidden));
+      if (!previewBox.hidden) updatePreview();
+    });
+    actions.append(previewButton);
     const save = el('button', 'creator-primary', editingAnnouncement ? tr('saveChanges') : tr('publishAnnouncement'));
     save.type = 'button';
     save.addEventListener('click', async () => {
