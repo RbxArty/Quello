@@ -109,18 +109,18 @@
       '</div>' +
       '<div class="side-menu-links qsm-links">' +
         '<div class="qsm-label">' + esc(t.nav) + '</div>' +
-        '<a class="qsm-link" href="index.html#home"><span class="qsm-icon" aria-hidden="true">📖</span><span>' + esc(t.docs) + '</span></a>' +
-        '<a class="qsm-link" href="' + (signedInNow ? 'dashboard.html' : 'login.html') + '"><span class="qsm-icon" aria-hidden="true">▣</span><span>' + esc(t.dash) + '</span></a>' +
+        '<a class="qsm-link" href="index.html#home"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>' + esc(t.docs) + '</span></a>' +
+        '<a class="qsm-link" href="' + (signedInNow ? 'dashboard.html' : 'login.html') + '"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span>' + esc(t.dash) + '</span></a>' +
         '<div class="side-divider"></div>' +
         '<div class="qsm-label">' + esc(t.quello) + '</div>' +
-        '<a class="qsm-link" href="about.html"><span class="qsm-icon" aria-hidden="true">✦</span><span>' + esc(t.about) + '</span></a>' +
-        '<a class="qsm-link" href="feedback.html"><span class="qsm-icon" aria-hidden="true">✉</span><span>' + esc(t.feedback) + '</span></a>' +
-        '<a class="qsm-link" href="server-discovery.html"><span class="qsm-icon" aria-hidden="true">⌕</span><span>' + esc(t.discovery) + '</span></a>' +
-        '<a class="qsm-link" href="achievements.html"><span class="qsm-icon" aria-hidden="true">🏆</span><span>' + esc(t.ach) + '</span></a>' +
+        '<a class="qsm-link" href="about.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.7a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg></span><span>' + esc(t.about) + '</span></a>' +
+        '<a class="qsm-link" href="feedback.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>' + esc(t.feedback) + '</span></a>' +
+        '<a class="qsm-link" href="server-discovery.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><span>' + esc(t.discovery) + '</span></a>' +
+        '<a class="qsm-link" href="achievements.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><span>' + esc(t.ach) + '</span></a>' +
         '<div class="side-divider"></div>' +
         '<div class="qsm-label">' + esc(t.legal) + '</div>' +
-        '<a class="qsm-link" href="terms.html"><span class="qsm-icon" aria-hidden="true">§</span><span>' + esc(t.terms) + '</span></a>' +
-        '<a class="qsm-link" href="privacy.html"><span class="qsm-icon" aria-hidden="true">🔒</span><span>' + esc(t.privacy) + '</span></a>' +
+        '<a class="qsm-link" href="terms.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><span>' + esc(t.terms) + '</span></a>' +
+        '<a class="qsm-link" href="privacy.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span>' + esc(t.privacy) + '</span></a>' +
       '</div>';
     document.body.appendChild(aside);
 

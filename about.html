@@ -167,4 +167,4 @@
    this just connects the click to it, the same one line universe.js uses. */
 (function(){var btn=document.getElementById('aboutTheme');if(btn&&!btn.dataset.qThemeWired){btn.dataset.qThemeWired='1';btn.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';if(window.QThemeSwitch){window.QThemeSwitch.set(next,btn);}else{document.documentElement.dataset.theme=next;try{localStorage.setItem('quello-theme',next);}catch(e){}}});}})();
 </script>
-</body></html>
+<script src="site-footer.js?v=1"></script></body></html>
