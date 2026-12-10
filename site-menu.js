@@ -30,19 +30,19 @@
   var TOKEN_KEY = 'quello-dash-token';
 
   var L = {
-    en: { open: 'Open menu', close: 'Close menu', nav: 'NAVIGATION', docs: 'Documentation', dash: 'Dashboard',
+    en: { open: 'Open menu', close: 'Close menu', nav: 'NAVIGATION', docs: 'Documentation', dash: 'Dashboard', profile: 'Profile',
       quello: 'QUELLO', about: 'About the Creator', feedback: 'Feedback Center', discovery: 'Server Discovery', ach: 'Achievements',
       legal: 'LEGAL', terms: 'Terms of Service', privacy: 'Privacy Policy' },
-    ru: { open: 'Открыть меню', close: 'Закрыть меню', nav: 'НАВИГАЦИЯ', docs: 'Документация', dash: 'Панель управления',
+    ru: { open: 'Открыть меню', close: 'Закрыть меню', nav: 'НАВИГАЦИЯ', docs: 'Документация', dash: 'Панель управления', profile: 'Профиль',
       quello: 'QUELLO', about: 'О создателе', feedback: 'Центр отзывов', discovery: 'Поиск серверов', ach: 'Достижения',
       legal: 'ПРАВОВАЯ ИНФОРМАЦИЯ', terms: 'Условия использования', privacy: 'Политика конфиденциальности' },
-    de: { open: 'Menü öffnen', close: 'Menü schließen', nav: 'NAVIGATION', docs: 'Dokumentation', dash: 'Dashboard',
+    de: { open: 'Menü öffnen', close: 'Menü schließen', nav: 'NAVIGATION', docs: 'Dokumentation', dash: 'Dashboard', profile: 'Profil',
       quello: 'QUELLO', about: 'Über den Ersteller', feedback: 'Feedback-Center', discovery: 'Server entdecken', ach: 'Erfolge',
       legal: 'RECHTLICHES', terms: 'Nutzungsbedingungen', privacy: 'Datenschutzrichtlinie' },
-    fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', nav: 'NAVIGATION', docs: 'Documentation', dash: 'Tableau de bord',
+    fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', nav: 'NAVIGATION', docs: 'Documentation', dash: 'Tableau de bord', profile: 'Profil',
       quello: 'QUELLO', about: 'À propos du créateur', feedback: 'Centre de retours', discovery: 'Découverte de serveurs', ach: 'Succès',
       legal: 'MENTIONS LÉGALES', terms: "Conditions d'utilisation", privacy: 'Politique de confidentialité' },
-    it: { open: 'Apri il menu', close: 'Chiudi il menu', nav: 'NAVIGAZIONE', docs: 'Documentazione', dash: 'Dashboard',
+    it: { open: 'Apri il menu', close: 'Chiudi il menu', nav: 'NAVIGAZIONE', docs: 'Documentazione', dash: 'Dashboard', profile: 'Profilo',
       quello: 'QUELLO', about: 'Info sul creatore', feedback: 'Centro feedback', discovery: 'Scopri i server', ach: 'Traguardi',
       legal: 'NOTE LEGALI', terms: 'Termini di servizio', privacy: 'Informativa sulla privacy' }
   };
@@ -111,6 +111,7 @@
         '<div class="qsm-label">' + esc(t.nav) + '</div>' +
         '<a class="qsm-link" href="index.html#home"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>' + esc(t.docs) + '</span></a>' +
         '<a class="qsm-link" href="' + (signedInNow ? 'dashboard.html' : 'login.html') + '"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span>' + esc(t.dash) + '</span></a>' +
+        '<a class="qsm-link" href="achievements.html"><span class="qsm-icon" aria-hidden="true">👤</span><span>' + esc(t.profile) + '</span></a>' +
         '<div class="side-divider"></div>' +
         '<div class="qsm-label">' + esc(t.quello) + '</div>' +
         '<a class="qsm-link" href="about.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.7a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg></span><span>' + esc(t.about) + '</span></a>' +
@@ -142,7 +143,7 @@
       var labels = aside.querySelectorAll('.qsm-label');
       var keys = ['nav', 'quello', 'legal'];
       labels.forEach(function (el, i) { if (keys[i]) el.textContent = tt[keys[i]]; });
-      var map = [['docs', 0], ['dash', 1], ['about', 2], ['feedback', 3], ['discovery', 4], ['ach', 5], ['terms', 6], ['privacy', 7]];
+      var map = [['docs', 0], ['dash', 1], ['profile', 2], ['about', 3], ['feedback', 4], ['discovery', 5], ['ach', 6], ['terms', 7], ['privacy', 8]];
       var links = aside.querySelectorAll('.qsm-link span:last-child');
       map.forEach(function (pair) { if (links[pair[1]]) links[pair[1]].textContent = tt[pair[0]]; });
     });

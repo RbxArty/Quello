@@ -32,7 +32,7 @@
   // owner = server owner / bot owner; moderator = holds the server's allowed role.
   const isOwner = () => !!detail && detail.access === 'owner';
   const readOnly = () => !isOwner();
-  const allowedTabs = () => (isOwner() ? ['settings', 'qotds', 'suggestions', 'schedule', 'leaderboard', 'statistics', 'logs'] : ['settings', 'qotds', 'suggestions', 'leaderboard', 'statistics']);
+  const allowedTabs = () => (isOwner() ? ['settings', 'qotds', 'suggestions', 'schedule', 'leaderboard', 'logs'] : ['settings', 'qotds', 'suggestions', 'leaderboard']);
 
   /* ------------------------------------------------------------- helpers */
   function el(tag, props) {
@@ -409,7 +409,7 @@
         badges),
       bar, panel);
 
-    const renderers = { settings: renderSettings, qotds: renderQotds, suggestions: renderSuggestions, schedule: renderSchedule, leaderboard: renderLeaderboard, statistics: renderStatistics, logs: renderLogs };
+    const renderers = { settings: renderSettings, qotds: renderQotds, suggestions: renderSuggestions, schedule: renderSchedule, leaderboard: renderStats, logs: renderLogs };
     renderers[tab](panel);
     updateBar();
   }
@@ -736,12 +736,12 @@
     });
   }
 
-  /* -------------------------------------------------------- tab: leaderboard */
-  function renderLeaderboard(panel) {
+  /* --------------------------------------- tab: leaderboard + statistics */
+  function renderStats(panel) {
     const switcher = el('div', { class: 'sub-tabs', role: 'tablist' });
     const list = el('div', { class: 'item-list' });
     let kind = 'creators';
-    const draw = data => {
+    const drawBoard = data => {
       const rows = kind === 'creators' ? data.creators : data.responders;
       list.replaceChildren();
       if (!rows || !rows.length) { list.append(el('p', { class: 'empty-note', text: t('leader_empty') })); return; }
@@ -759,44 +759,53 @@
         list.append(card);
       });
     };
-    const load = () => loadInto(list, () => guildApi('/leaderboard'), draw);
-    ['creators', 'responders'].forEach(key => switcher.append(el('button', { class: 'tab small' + (key === kind ? ' active' : ''), type: 'button', role: 'tab', text: t(key === 'creators' ? 'leader_creators' : 'leader_responders'), onclick: () => { kind = key; switcher.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === (key === 'creators' ? 0 : 1))); load(); } })));
-    panel.append(switcher, list); load();
-  }
+    const loadBoard = () => loadInto(list, () => guildApi('/leaderboard'), drawBoard);
 
-  /* ---------------------------------------------------------- tab: statistics */
-  function renderStatistics(panel) {
-    const grid = el('div', { class: 'stats-grid' });
-    const refresh = el('button', { class: 'button ghost', type: 'button', text: t('stats_refresh') });
-    const resetCounter = el('button', { class: 'button danger', type: 'button', text: t('stats_reset_counter') });
-    const controls = el('div', { class: 'btn-row' }, refresh);
-    if (isOwner()) controls.append(resetCounter);
-    const wrap = el('section', { class: 'dash-card wide' }, el('div', { class: 'stats-head' }, el('h2', { text: t('tab_statistics') }), controls), grid);
-    panel.append(wrap);
-    const load = () => loadInto(grid, () => guildApi('/statistics'), data => {
-      const st = data.statistics || {};
-      const values = [
-        ['stats_total', st.total],
-        ['stats_month', st.month_total],
-        ['stats_week', st.week_total],
-      ];
-      grid.replaceChildren(...values.map(([key, value]) => el('article', { class: 'stat-card' }, el('span', { text: t(key) },), el('strong', { text: String(Number(value) || 0) }))));
-    });
-    refresh.addEventListener('click', load);
-    resetCounter.addEventListener('click', async () => {
-      if (busy || !window.confirm(t('stats_reset_counter_confirm'))) return;
-      busy = true; resetCounter.disabled = true;
-      try {
-        await guildApi('/counter/reset', { method: 'POST' });
-        toast(t('stats_reset_counter_done'), 'ok');
-        load();
-      } catch (error) {
-        fail(error);
-      } finally {
-        busy = false; resetCounter.disabled = false;
+    function drawStatistics() {
+      list.replaceChildren();
+      const grid = el('div', { class: 'stats-grid' });
+      const refresh = el('button', { class: 'button ghost', type: 'button', text: t('stats_refresh') });
+      const resetCounter = el('button', { class: 'button danger', type: 'button', text: t('stats_reset_counter') });
+      const controls = el('div', { class: 'btn-row' }, refresh);
+      if (isOwner()) controls.append(resetCounter);
+      const wrap = el('section', { class: 'dash-card wide' }, el('div', { class: 'stats-head' }, el('h2', { text: t('tab_statistics') }), controls), grid);
+      list.append(wrap);
+      const load = () => loadInto(grid, () => guildApi('/statistics'), data => {
+        const st = data.statistics || {};
+        const values = [
+          ['stats_total', st.total],
+          ['stats_month', st.month_total],
+          ['stats_week', st.week_total],
+        ];
+        grid.replaceChildren(...values.map(([key, value]) => el('article', { class: 'stat-card' }, el('span', { text: t(key) },), el('strong', { text: String(Number(value) || 0) }))));
+      });
+      refresh.addEventListener('click', load);
+      resetCounter.addEventListener('click', async () => {
+        if (busy || !window.confirm(t('stats_reset_counter_confirm'))) return;
+        busy = true; resetCounter.disabled = true;
+        try {
+          await guildApi('/counter/reset', { method: 'POST' });
+          toast(t('stats_reset_counter_done'), 'ok');
+          load();
+        } catch (error) {
+          fail(error);
+        } finally {
+          busy = false; resetCounter.disabled = false;
+        }
+      });
+      load();
+    }
+
+    const kinds = [['creators', 'leader_creators'], ['responders', 'leader_responders'], ['statistics', 'tab_statistics']];
+    kinds.forEach(([key, labelKey], index) => switcher.append(el('button', {
+      class: 'tab small' + (key === kind ? ' active' : ''), type: 'button', role: 'tab', text: t(labelKey),
+      onclick: () => {
+        kind = key;
+        switcher.querySelectorAll('button').forEach((b, i) => b.classList.toggle('active', i === index));
+        if (kind === 'statistics') drawStatistics(); else loadBoard();
       }
-    });
-    load();
+    })));
+    panel.append(switcher, list); loadBoard();
   }
 
   function renderLogs(panel) {
