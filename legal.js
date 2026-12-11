@@ -47,7 +47,7 @@
     $('legalEffective').textContent = date(DATA.dates.effective, l);
     $('legalUpdated').textContent = date(DATA.dates.updated, l);
     $('legalCards').setAttribute('aria-label', u.summary);
-    $('legalTheme').setAttribute('aria-label', u.theme); $('legalTheme').title = u.theme;
+    $('themeToggle').setAttribute('aria-label', u.theme); $('themeToggle').title = u.theme;
     $('legalTop').setAttribute('aria-label', u.top); $('legalTop').title = u.top;
     $('headerLanguageButton').setAttribute('aria-label', u.langlabel);
     $('headerLanguageMenu').setAttribute('aria-label', u.langlabel);
@@ -109,7 +109,7 @@
   window.addEventListener('storage', function (e) { if (e.key === LANG_KEY) render(lang()); });
 
   // theme
-  var themeBtn = $('legalTheme');
+  var themeBtn = $('themeToggle');
   function setTheme(v, origin) { if (window.QThemeSwitch && origin) { window.QThemeSwitch.set(v, origin); return; } document.documentElement.dataset.theme = v; try { localStorage.setItem(THEME_KEY, v); } catch (e) { /* ignore */ } }
   if (!document.documentElement.dataset.theme) setTheme('dark');
   themeBtn.addEventListener('click', function () { setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', themeBtn); });

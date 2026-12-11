@@ -68,9 +68,15 @@
       '.site-footer-credits{display:block;width:min(1160px,calc(100% - 36px));margin:13px auto 0;color:var(--text-4);font-size:11px;line-height:1.6}' +
       '@media(max-width:620px){.site-footer{margin-top:34px;padding:20px 0 26px}.site-footer-inner{flex-direction:column;align-items:flex-start}}' +
       // unified back buttons on every page
-      '.quello-back-nav{margin:0 0 16px}' +
+      '.quello-back-nav{margin:0 0 20px}' +
       'a.q-account-back,a.about-back,a.universe-back,a.global-board-back,.quello-back-nav a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--text);font:600 13px var(--font-ui,Arial,sans-serif);text-decoration:none;transition:transform .18s,border-color .18s,background .18s}' +
       'a.q-account-back:hover,a.about-back:hover,.quello-back-nav a:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--surface-hover);text-decoration:none}' +
+      // round Admin Panel button: the text glyph rode high — replace it with a perfectly centered SVG
+      'body .creator-fab{display:inline-grid;place-items:center;padding:0}' +
+      'body .creator-fab::before{content:"";display:block;width:100%;height:100%;background:center/26px 26px no-repeat url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3l1.9 5.7a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z%27/%3E%3C/svg%3E")}' +
+      '@media(max-width:620px){body .creator-fab::before{background-size:23px 23px}}' +
+      // admin panel action rows never stick together
+      '.creator-actions,.creator-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center}' +
       // header action containers never stick together
       '.about-nav-actions,.legal-nav-actions,.global-board-actions{display:flex;align-items:center;gap:9px}' +
       '.header-tools{display:flex;align-items:center;gap:9px}';

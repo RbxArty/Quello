@@ -25,6 +25,7 @@
   let redrawPicker = null;  // redraws the picker's grid while the picker is on screen
   let pickerBox = null;     // the picker's search input, kept in sync with the side-menu one
   let tab = 'settings';     // settings | qotds | suggestions | logs
+  let statsView = null;     // leaderboard sub-view deep link: creators | responders | statistics
   let viewSeq = 0;          // drops answers that arrive after the person moved on
   let rerender = () => {};  // re-draws the current view (language change)
   let toastTimer = null;
@@ -741,6 +742,7 @@
     const switcher = el('div', { class: 'sub-tabs', role: 'tablist' });
     const list = el('div', { class: 'item-list' });
     let kind = 'creators';
+    if (statsView) { kind = statsView; statsView = null; }
     const drawBoard = data => {
       const rows = kind === 'creators' ? data.creators : data.responders;
       list.replaceChildren();
@@ -974,13 +976,13 @@
   const hashFor = (id, name) => '#g=' + id + (name && name !== 'settings' ? '&t=' + name : '');
 
   function parseRoute() {
-    const match = /^#g=(\d{1,20})(?:&t=(settings|qotds|suggestions|schedule|leaderboard|statistics|logs))?$/.exec(location.hash);
-    return match ? { id: match[1], tab: match[2] || 'settings' } : null;
+    const match = /^#g=(\d{1,20})(?:&t=(settings|qotds|suggestions|schedule|leaderboard|logs))?(?:&v=(creators|responders|statistics))?$/.exec(location.hash);
+    return match ? { id: match[1], tab: match[2] || 'settings', view: match[3] || null } : null;
   }
 
   function route() {
     const target = parseRoute();
-    if (target && guilds.some(guild => guild.id === target.id)) { openGuild(target.id, target.tab); return; }
+    if (target && guilds.some(guild => guild.id === target.id)) { statsView = target.view; openGuild(target.id, target.tab); return; }
     if (location.hash) history.replaceState(null, '', location.pathname);
     showPicker();
   }

@@ -3,7 +3,7 @@
 window.QUELLO_LEGAL = {
   "dates": {
     "effective": "2026-09-13",
-    "updated": "2026-11-27"
+    "updated": "2026-12-10"
   },
   "ui": {
     "en": {
@@ -381,7 +381,11 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Quello profiles are public by default. Public profile pages may show the member’s Discord display name, avatar, available Discord banner, QOTD answer count, published-question count and achievement information. Discord profile banners are displayed only when Discord makes a banner available."
+                "Quello profiles are private by default. A member may publish a public profile from the Profile & Achievements page on the website. A published profile may show the member’s Discord display name, avatar, available Discord banner and the statistics the member chooses to share: QOTD answer count, published-question count and achievement information. Each item can be hidden separately and the public profile can be switched off at any time, which immediately stops sharing."
+              ],
+              [
+                "p",
+                "Achievements unlock automatically from QOTD activity, such as answering questions or keeping answer streaks. The bot may send a direct message when an achievement unlocks, including an automatically generated banner image. The website’s Profile & Achievements page shows your personal progress. Achievement information is included in a public profile only if its owner enables the public profile and keeps achievement visibility turned on."
               ],
               [
                 "p",
@@ -662,7 +666,11 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Профили Quello по умолчанию публичны. В них могут отображаться имя Discord, аватар, доступный баннер Discord, количество ответов QOTD, опубликованных вопросов и достижений. Баннер Discord отображается только в том случае, если Discord предоставляет его."
+                "Профили Quello по умолчанию приватны. Участник может опубликовать публичный профиль на странице «Профиль и достижения» на сайте. Опубликованный профиль может показывать Discord-имя, аватар, доступный баннер участника и статистику по его выбору: количество ответов на QOTD, количество опубликованных вопросов и информацию о достижениях. Каждую позицию можно скрыть отдельно, а публичный профиль можно отключить в любой момент — публикация прекращается сразу."
+              ],
+              [
+                "p",
+                "Достижения открываются автоматически за активность в QOTD: ответы на вопросы, серии ответов и другие условия. Бот может прислать личное сообщение при открытии достижения, приложив автоматически созданное изображение баннера. Страница «Профиль и достижения» на сайте показывает ваш личный прогресс. Информация о достижениях попадает в публичный профиль только если его владелец включил публичный профиль и оставил показ достижений включённым."
               ],
               [
                 "p",
@@ -943,7 +951,11 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Quello-Profile sind standardmäßig öffentlich. Öffentliche Profile können den Discord-Anzeigenamen, Avatar, verfügbares Discord-Banner, QOTD-Antwortzahlen, veröffentlichte Fragen und Erfolge anzeigen. Discord-Profilbanner werden nur angezeigt, wenn Discord eines bereitstellt."
+                "Quello-Profile sind standardmäßig privat. Ein Mitglied kann ein öffentliches Profil auf der Seite „Profil & Erfolge“ der Website veröffentlichen. Ein veröffentlichtes Profil kann den Discord-Anzeigenamen, das Avatar, einen verfügbaren Discord-Banner und die Statistiken zeigen, die das Mitglied freigibt: Anzahl der QOTD-Antworten, Anzahl veröffentlichter Fragen und Erfolgsinformationen. Jede Angabe kann einzeln ausgeblendet werden, und das öffentliche Profil kann jederzeit deaktiviert werden — die Freigabe endet sofort."
+              ],
+              [
+                "p",
+                "Erfolge werden automatisch durch QOTD-Aktivität freigeschaltet, etwa durch Antworten oder Antwortserien. Der Bot kann bei einer Freischaltung eine Direktnachricht mit einem automatisch erzeugten Bannerbild senden. Die Seite „Profil & Erfolge“ zeigt deinen persönlichen Fortschritt. Erfolgsinformationen sind nur im öffentlichen Profil enthalten, wenn der Inhaber das öffentliche Profil aktiviert und die Erfolgsanzeige eingeschaltet lässt."
               ],
               [
                 "p",
@@ -1224,7 +1236,11 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Les profils Quello sont publics par défaut. Ils peuvent afficher le nom Discord, l’avatar, la bannière Discord disponible, le nombre de réponses QOTD, les questions publiées et les succès. Les bannières Discord ne sont affichées que si Discord en fournit une."
+                "Les profils Quello sont privés par défaut. Un membre peut publier un profil public depuis la page « Profil & Succès » du site. Un profil publié peut afficher le nom Discord, l’avatar, la bannière Discord disponible du membre et les statistiques qu’il choisit de partager : nombre de réponses QOTD, nombre de questions publiées et informations sur les succès. Chaque élément peut être masqué séparément, et le profil public peut être désactivé à tout moment — le partage s’arrête immédiatement."
+              ],
+              [
+                "p",
+                "Les succès se débloquent automatiquement grâce à l’activité QOTD : réponses aux questions, séries de réponses et autres conditions. Le bot peut envoyer un message privé lors du déblocage d’un succès, avec une bannière générée automatiquement. La page « Profil & Succès » du site montre ta progression personnelle. Les informations sur les succès ne figurent dans un profil public que si son propriétaire a activé le profil public et laissé l’affichage des succès activé."
               ],
               [
                 "p",
@@ -1505,7 +1521,11 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "I profili Quello sono pubblici per impostazione predefinita. Possono mostrare il nome Discord, l’avatar, il banner Discord disponibile, il numero di risposte QOTD, le domande pubblicate e i traguardi. I banner Discord vengono mostrati solo quando Discord ne rende disponibile uno."
+                "I profili Quello sono privati per impostazione predefinita. Un membro può pubblicare un profilo pubblico dalla pagina «Profilo & Traguardi» del sito. Un profilo pubblicato può mostrare il nome Discord, l’avatar, il banner Discord disponibile del membro e le statistiche che sceglie di condividere: numero di risposte QOTD, numero di domande pubblicate e informazioni sui traguardi. Ogni voce può essere nascosta singolarmente e il profilo pubblico può essere disattivato in qualsiasi momento: la condivisione si interrompe subito."
+              ],
+              [
+                "p",
+                "I traguardi si sbloccano automaticamente grazie all’attività QOTD: risposte alle domande, serie di risposte e altre condizioni. Il bot può inviare un messaggio diretto quando si sblocca un traguardo, allegando un banner generato automaticamente. La pagina «Profilo & Traguardi» del sito mostra i tuoi progressi personali. Le informazioni sui traguardi compaiono in un profilo pubblico solo se il proprietario ha attivato il profilo pubblico e lasciato attiva la visibilità dei traguardi."
               ],
               [
                 "p",
@@ -1711,7 +1731,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Public profile information is available by default. Disabled Server Discovery listings are removed from the public directory, but their saved settings remain stored. Feedback items and replies remain in the database while managed by the service; the current implementation does not define an automatic expiry period for them."
+                "Public profile information is shared only when its owner enables the public profile. Disabled Server Discovery listings are removed from the public directory, but their saved settings remain stored. Feedback items and replies remain in the database while managed by the service; the current implementation does not define an automatic expiry period for them."
               ]
             ]
           ],
@@ -1885,7 +1905,15 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Quello profiles are public by default. A public profile may display the member’s Discord display name, avatar, available Discord banner, QOTD answer count, published-question count and achievement information. Do not include sensitive information in profile-related public content."
+                "Quello profiles are private by default. A member can enable the public profile on the Profile & Achievements page of the website. When enabled, the public profile may display the member’s Discord display name, avatar and available Discord banner, plus the statistics and information the member chooses to show: QOTD answer count, published-question count and achievement information. Each of these can be hidden separately, and turning the public profile off immediately stops sharing. Do not include sensitive information in profile-related public content."
+              ],
+              [
+                "h3",
+                "Achievements"
+              ],
+              [
+                "p",
+                "Quello stores achievement unlocks per server: the server ID, your Discord User ID, the achievement key and the unlock time. Achievements unlock automatically from QOTD activity and are visible to you on the website’s Profile & Achievements page; unlock notices are delivered to your Discord DMs with an automatically generated banner image. Achievement information appears in a public profile only if its owner enables the public profile and keeps “Show achievements” turned on."
               ],
               [
                 "h3",
@@ -2097,7 +2125,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Профили Quello по умолчанию публичны. Отключённые карточки Server Discovery исчезают из публичного каталога, но сохранённые настройки остаются в базе данных. Обращения и ответы Центра обратной связи хранятся в базе, пока обрабатываются сервисом; текущая реализация не задаёт для них автоматический срок удаления."
+                "Информация публичного профиля публикуется только когда его владелец включил публичный профиль. Отключённые карточки Server Discovery исчезают из публичного каталога, но сохранённые настройки остаются в базе данных. Обращения и ответы Центра обратной связи хранятся в базе, пока обрабатываются сервисом; текущая реализация не задаёт для них автоматический срок удаления."
               ]
             ]
           ],
@@ -2271,7 +2299,15 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Профили Quello по умолчанию публичны. В публичном профиле могут отображаться имя Discord, аватар, доступный баннер Discord, количество ответов QOTD, опубликованных вопросов и достижений."
+                "Профили Quello по умолчанию приватны. Участник может включить публичный профиль на странице «Профиль и достижения» на сайте. После включения публичная страница может показывать Discord-имя, аватар и доступный баннер участника, а также статистику и данные, которые он выбрал для показа: количество ответов на QOTD, количество опубликованных вопросов и информацию о достижениях. Каждую из этих позиций можно скрыть отдельно, а отключение публичного профиля мгновенно прекращает публикацию. Не добавляйте чувствительную информацию в связанный с профилем публичный контент."
+              ],
+              [
+                "h3",
+                "Достижения"
+              ],
+              [
+                "p",
+                "Quello хранит открытые достижения по каждому серверу: ID сервера, ваш Discord User ID, ключ достижения и время открытия. Достижения открываются автоматически за активность в QOTD и видны вам на странице «Профиль и достижения» на сайте; уведомления об открытии приходят в личные сообщения Discord с автоматически созданным изображением баннера. Информация о достижениях появляется в публичном профиле только если его владелец включил публичный профиль и оставил включённым параметр «Показывать достижения»."
               ],
               [
                 "h3",
@@ -2483,7 +2519,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Quello-Profile sind standardmäßig öffentlich. Deaktivierte Server-Discovery-Einträge werden aus dem öffentlichen Verzeichnis entfernt, ihre Einstellungen bleiben jedoch gespeichert. Feedback-Einträge und Antworten bleiben in der Datenbank, solange sie vom Dienst verwaltet werden; die aktuelle Implementierung legt dafür keine automatische Ablaufzeit fest."
+                "Informationen eines öffentlichen Profils werden nur geteilt, wenn der Inhaber das öffentliche Profil aktiviert hat. Deaktivierte Server-Discovery-Einträge werden aus dem öffentlichen Verzeichnis entfernt, ihre Einstellungen bleiben jedoch gespeichert. Feedback-Einträge und Antworten bleiben in der Datenbank, solange sie vom Dienst verwaltet werden; die aktuelle Implementierung legt dafür keine automatische Ablaufzeit fest."
               ]
             ]
           ],
@@ -2657,7 +2693,15 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Quello-Profile sind standardmäßig öffentlich. Ein öffentliches Profil kann deinen Discord-Anzeigenamen, Avatar, ein verfügbares Discord-Banner, QOTD-Antwortzahlen, veröffentlichte Fragen und Erfolge anzeigen."
+                "Quello-Profile sind standardmäßig privat. Ein Mitglied kann das öffentliche Profil auf der Seite „Profil & Erfolge“ der Website aktivieren. Ist es aktiviert, kann die öffentliche Seite den Discord-Anzeigenamen, das Avatar und einen verfügbaren Discord-Banner des Mitglieds zeigen sowie die Statistiken und Informationen, die es freigibt: Anzahl der QOTD-Antworten, Anzahl veröffentlichter Fragen und Erfolgsinformationen. Jede dieser Angaben kann einzeln ausgeblendet werden, und das Deaktivieren des öffentlichen Profils beendet die Freigabe sofort. Füge keine sensiblen Informationen zu profilbezogenen öffentlichen Inhalten hinzu."
+              ],
+              [
+                "h3",
+                "Erfolge"
+              ],
+              [
+                "p",
+                "Quello speichert freigeschaltete Erfolge pro Server: die Server-ID, deine Discord-Benutzer-ID, den Erfolgs-Schlüssel und den Freischaltzeitpunkt. Erfolge werden automatisch durch QOTD-Aktivität freigeschaltet und sind für dich auf der Seite „Profil & Erfolge“ sichtbar; Freischalthinweise werden als Direktnachricht mit einem automatisch erzeugten Bannerbild an deine Discord-DMs zugestellt. Erfolgsinformationen erscheinen nur im öffentlichen Profil, wenn der Inhaber das öffentliche Profil aktiviert und „Erfolge anzeigen“ eingeschaltet lässt."
               ],
               [
                 "h3",
@@ -2869,7 +2913,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Les profils Quello sont publics par défaut. Les fiches Server Discovery désactivées sont retirées de l’annuaire public, mais leurs paramètres restent enregistrés. Les retours et leurs réponses restent dans la base de données tant qu’ils sont gérés par le service ; l’implémentation actuelle ne prévoit pas de durée d’expiration automatique pour ces éléments."
+                "Les informations d’un profil public ne sont partagées que si son propriétaire a activé le profil public. Les fiches Server Discovery désactivées sont retirées de l’annuaire public, mais leurs paramètres restent enregistrés. Les retours et leurs réponses restent dans la base de données tant qu’ils sont gérés par le service ; l’implémentation actuelle ne prévoit pas de durée d’expiration automatique pour ces éléments."
               ]
             ]
           ],
@@ -3043,7 +3087,15 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Les profils Quello sont publics par défaut. Un profil public peut afficher votre nom Discord, votre avatar, votre bannière Discord disponible, le nombre de réponses QOTD, les questions publiées et les succès."
+                "Les profils Quello sont privés par défaut. Un membre peut activer le profil public depuis la page « Profil & Succès » du site. Une fois activé, la page publique peut afficher le nom Discord, l’avatar et la bannière Discord disponible du membre, ainsi que les statistiques et les informations qu’il choisit de partager : nombre de réponses QOTD, nombre de questions publiées et informations sur les succès. Chacune de ces données peut être masquée séparément, et désactiver le profil public arrête immédiatement le partage. N’inclus pas d’informations sensibles dans le contenu public lié au profil."
+              ],
+              [
+                "h3",
+                "Succès"
+              ],
+              [
+                "p",
+                "Quello enregistre les succès débloqués par serveur : l’ID du serveur, ton ID Discord, la clé du succès et la date de déblocage. Les succès se débloquent automatiquement grâce à l’activité QOTD et sont visibles pour toi sur la page « Profil & Succès » du site ; les notifications de déblocage arrivent en MP Discord avec une bannière générée automatiquement. Les informations sur les succès n’apparaissent dans un profil public que si son propriétaire a activé le profil public et laissé « Afficher les succès » activé."
               ],
               [
                 "h3",
@@ -3255,7 +3307,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "I profili Quello sono pubblici per impostazione predefinita. Le schede Server Discovery disattivate vengono rimosse dalla directory pubblica, ma le impostazioni restano nel database. I feedback e le risposte restano nel database mentre sono gestiti dal servizio; l’implementazione attuale non definisce una scadenza automatica."
+                "Le informazioni di un profilo pubblico sono condivise solo se il proprietario ha attivato il profilo pubblico. Le schede Server Discovery disattivate vengono rimosse dalla directory pubblica, ma le impostazioni restano nel database. I feedback e le risposte restano nel database mentre sono gestiti dal servizio; l’implementazione attuale non definisce una scadenza automatica."
               ]
             ]
           ],
@@ -3429,7 +3481,15 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "I profili Quello sono pubblici per impostazione predefinita. Un profilo pubblico può mostrare il nome Discord, l’avatar, il banner Discord disponibile, il numero di risposte QOTD, le domande pubblicate e i traguardi."
+                "I profili Quello sono privati per impostazione predefinita. Un membro può attivare il profilo pubblico dalla pagina «Profilo & Traguardi» del sito. Una volta attivato, la pagina pubblica può mostrare il nome Discord, l’avatar e il banner Discord disponibile del membro, oltre alle statistiche e alle informazioni che sceglie di mostrare: numero di risposte QOTD, numero di domande pubblicate e informazioni sui traguardi. Ogni voce può essere nascosta singolarmente e disattivare il profilo pubblico interrompe immediatamente la condivisione. Non includere informazioni sensibili nei contenuti pubblici legati al profilo."
+              ],
+              [
+                "h3",
+                "Traguardi"
+              ],
+              [
+                "p",
+                "Quello salva i traguardi sbloccati per ogni server: l’ID del server, il tuo ID Discord, la chiave del traguardo e la data di sblocco. I traguardi si sbloccano automaticamente grazie all’attività QOTD e sono visibili per te nella pagina «Profilo & Traguardi» del sito; le notifiche di sblocco arrivano in DM Discord con un banner generato automaticamente. Le informazioni sui traguardi appaiono in un profilo pubblico solo se il proprietario ha attivato il profilo pubblico e lasciato attiva l’opzione «Mostra traguardi»."
               ],
               [
                 "h3",

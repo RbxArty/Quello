@@ -40,3 +40,8 @@
 .global-board-user{color:var(--text-strong);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
 .global-board-user:hover{color:var(--accent-text);text-decoration:underline}
 .global-board-value{color:var(--text-2);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---- burger/side-menu hardening on the leaderboard pages ---- */
+.global-board-header{position:relative;z-index:70}
+.global-board-header .menu-toggle{display:inline-flex;align-items:center;justify-content:center}
+.site-menu-brand-wrap{display:inline-flex;align-items:center;gap:11px}
