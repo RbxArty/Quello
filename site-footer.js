@@ -68,7 +68,7 @@
       '.site-footer-credits{display:block;width:min(1160px,calc(100% - 36px));margin:13px auto 0;color:var(--text-4);font-size:11px;line-height:1.6}' +
       '@media(max-width:620px){.site-footer{margin-top:34px;padding:20px 0 26px}.site-footer-inner{flex-direction:column;align-items:flex-start}}' +
       // unified back buttons on every page
-      '.quello-back-nav{margin:0 0 20px}' +
+      '.quello-back-nav{margin:14px auto 20px}' +
       'a.q-account-back,a.about-back,a.universe-back,a.global-board-back,.quello-back-nav a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--text);font:600 13px var(--font-ui,Arial,sans-serif);text-decoration:none;transition:transform .18s,border-color .18s,background .18s}' +
       'a.q-account-back:hover,a.about-back:hover,.quello-back-nav a:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--surface-hover);text-decoration:none}' +
       // === global anti-stick layer: buttons never touch anything ===
@@ -82,6 +82,7 @@
       '.creator-console-content > * + *{margin-top:16px}' +
       '.creator-force-leave > * + *{margin-top:10px}' +
       '.creator-form-field{margin:0 0 12px}' +
+
       '.q-account-main > * + *{margin-top:14px}' +
       '.q-account-main .q-account-hero{margin-top:0}' +
       // anti-stick: button rows never touch each other or neighbouring cards
@@ -91,7 +92,6 @@
       '.creator-force-leave > * + *{margin-top:10px}' +
       '.creator-force-leave .creator-form-field{margin-bottom:4px}' +
       '.q-account-main > * + *{margin-top:14px}' +
-      '.quello-back-nav{margin:0 0 20px}' +
       // round Admin Panel button: the text glyph rode high — replace it with a perfectly centered SVG
       'body .creator-fab{display:inline-grid;place-items:center;padding:0}' +
       // the inline SVG icon comes from creator-console.js; the old text glyph must not paint twice
