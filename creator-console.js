@@ -1002,7 +1002,7 @@
       leaveStatus.textContent = '';
       try {
         const result = await request('/api/creator/force-leave', { method: 'POST', body: { server_id: serverSelect.value, reason } });
-        toast(result.announced ? ownerText('forceDone').replace('{name}', result.guild) : ownerText('forceSilent'));
+        toast(result.announced || result.owner_notified ? ownerText('forceDone').replace('{name}', result.guild) : ownerText('forceSilent'));
         loadOwnerActions();
       } catch (error) {
         toast(error.message || tr('offline'));
