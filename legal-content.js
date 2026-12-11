@@ -165,6 +165,9 @@ window.QUELLO_LEGAL = {
                 "p",
                 "Quello also offers server-specific QOTD categories, achievements, a public global leaderboard, public profiles, an opt-in Server Discovery directory and the signed-in Feedback Center."
               ],
+              ["p",
+                "Server owners can enable automatic removal for inactivity: if no QOTD is published for the configured period (1, 3, 6 or 12 months, or never), Quello announces the reason in the server's community updates channel — or notifies the server owner directly when that channel is not configured — and then leaves the server."
+              ],
               [
                 "note",
                 "Features may be changed, suspended, or removed at any time."
@@ -449,6 +452,9 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "Quello также предлагает категории QOTD для серверов, достижения, публичную глобальную таблицу лидеров, публичные профили, добровольный каталог Server Discovery и Центр обратной связи для вошедших пользователей."
+              ],
+              ["p",
+                "Владельцы серверов могут включить автоматический выход при неактивности: если за выбранный период (1, 3, 6 или 12 месяцев, либо никогда) не был опубликован ни один QOTD, Quello объявит причину в канале новостей сообщества сервера — или сообщит владельцу сервера в ЛС, если канал не настроен — и покинет сервер."
               ],
               [
                 "note",
@@ -735,6 +741,9 @@ window.QUELLO_LEGAL = {
                 "p",
                 "Quello bietet außerdem serverspezifische QOTD-Kategorien, Erfolge, eine öffentliche globale Bestenliste, öffentliche Profile, ein optionales Server-Discovery-Verzeichnis und ein Feedback-Center für angemeldete Nutzer."
               ],
+              ["p",
+                "Serverinhaber können das automatische Verlassen bei Inaktivität aktivieren: Wird für den gewählten Zeitraum (1, 3, 6 oder 12 Monate, oder nie) kein QOTD veröffentlicht, kündigt Quello den Grund im Community-Updates-Kanal des Servers an — oder benachrichtigt den Serverinhaber direkt, wenn dieser Kanal nicht eingerichtet ist — und verlässt dann den Server."
+              ],
               [
                 "note",
                 "Funktionen können jederzeit geändert, ausgesetzt oder entfernt werden."
@@ -1020,6 +1029,9 @@ window.QUELLO_LEGAL = {
                 "p",
                 "Quello propose également des catégories QOTD par serveur, des succès, un classement mondial public, des profils publics, un annuaire Server Discovery facultatif et un centre de retours réservé aux utilisateurs connectés."
               ],
+              ["p",
+                "Les propriétaires de serveur peuvent activer le départ automatique en cas d'inactivité : si aucun QOTD n'est publié pendant la période configurée (1, 3, 6 ou 12 mois, ou jamais), Quello annonce la raison dans le salon des mises à jour de communauté du serveur — ou prévient directement le propriétaire du serveur si ce salon n'est pas configuré — puis quitte le serveur."
+              ],
               [
                 "note",
                 "Les fonctionnalités peuvent être modifiées, suspendues ou supprimées à tout moment."
@@ -1304,6 +1316,9 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "Quello offre inoltre categorie QOTD per server, traguardi, una classifica globale pubblica, profili pubblici, una directory Server Discovery facoltativa e un Centro feedback per gli utenti autenticati."
+              ],
+              ["p",
+                "I proprietari del server possono attivare l'uscita automatica per inattività: se per il periodo configurato (1, 3, 6 o 12 mesi, oppure mai) non viene pubblicato nessun QOTD, Quello annuncia il motivo nel canale aggiornamenti della community del server — oppure avvisa direttamente il proprietario del server se il canale non è configurato — e poi lascia il server."
               ],
               [
                 "note",

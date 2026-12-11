@@ -408,8 +408,11 @@
     button.type = 'button';
     button.dataset.creatorConsoleEntry = '1';
 
+    const SPARK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.7a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>';
+    const sparkIcon = el('span', 'side-action-icon');
+    sparkIcon.innerHTML = SPARK_SVG;
     button.append(
-      el('span', 'side-action-icon', '✦'),
+      sparkIcon,
       el('span', '', tr('button'))
     );
 

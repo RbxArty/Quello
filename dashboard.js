@@ -289,6 +289,18 @@
     return field('bot_language', 'f_language', 'h_language', control, id);
   }
 
+  function inactivityField() {
+    const options = [
+      { value: '0', label: t('inactivity_opt_never') },
+      { value: '12', label: t('inactivity_opt_12') },
+      { value: '6', label: t('inactivity_opt_6') },
+      { value: '3', label: t('inactivity_opt_3') },
+      { value: '1', label: t('inactivity_opt_1') },
+    ];
+    const { id, control } = selectControl('inactivity_leave', options, false);
+    return field('inactivity_leave', 'f_inactivity', 'h_inactivity', control, id);
+  }
+
   function statusSwitch(key, labelKey, hintKey) {
     const id = 'state_' + key;
     const input = el('input', { type: 'checkbox', id, role: 'switch', 'aria-label': t(labelKey) });
@@ -447,6 +459,7 @@
           toggleField('mention_here', 'f_here'),
           el('p', { class: 'hint', text: t('h_mentions') })),
         card('sec_language', languageField()),
+        card('sec_inactivity', inactivityField()),
         detail.configured ? el('section', { class: 'dash-card wide state-card-controls' },
           el('h2', { text: t('sec_status') }),
           el('div', { class: 'state-controls' },
@@ -894,7 +907,7 @@
     if (guildId !== id) return; // the person moved on while loading
     current = detail.config || {
       allowed_role: null, mention_role: null, qotd_channel: null,
-      announcement_channel: null, bot_language: 'en', mention_everyone: false, mention_here: false, maintenance: false, lock: false,
+      announcement_channel: null, bot_language: 'en', mention_everyone: false, mention_here: false, inactivity_leave: '3', maintenance: false, lock: false,
     };
     renderGuild();
   }

@@ -42,7 +42,8 @@
 .about-music.is-playing .mp-btn-play .mp-i-pause{display:block}
 .mp-count{margin-left:auto;color:var(--text-3);font-size:.78rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-.mp-list{display:grid;gap:4px;margin:16px 0 0;padding:6px;list-style:none;max-height:300px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.mp-list{display:grid;gap:4px;margin:16px 0 0;padding:6px;list-style:none;max-height:300px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.mp-list > *{min-width:0;max-width:100%}
 .mp-list[hidden]{display:none}
 .mp-item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 10px 6px 6px;border:0;border-radius:11px;background:transparent;color:var(--text);text-align:left;cursor:pointer;font:inherit}
 
