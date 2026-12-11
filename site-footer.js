@@ -20,7 +20,7 @@
     it: { rights: 'Tutti i diritti riservati.', home: 'Home', terms: 'Termini di servizio', privacy: 'Privacy', license: 'Licenza', twemoji: 'Emoji: Twemoji © X/Twitter e contributori, CC BY 4.0.' }
   };
   var LINKS = [
-    { key: 'home', href: 'index.html', icon: 'M3 10.5 12 3l9 7.5 M5 10v11h14V10 M9 21v-6h6v6' },
+    
     { key: 'terms', href: 'terms.html', icon: 'm16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z M7 21h10 M12 3v18 M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2' },
     { key: 'privacy', href: 'privacy.html', icon: 'M3 11h18v11H3z M7 11V7a5 5 0 0 1 10 0v4' },
     { key: 'license', href: 'LICENSE', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8' }
@@ -71,10 +71,33 @@
       '.quello-back-nav{margin:0 0 20px}' +
       'a.q-account-back,a.about-back,a.universe-back,a.global-board-back,.quello-back-nav a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--text);font:600 13px var(--font-ui,Arial,sans-serif);text-decoration:none;transition:transform .18s,border-color .18s,background .18s}' +
       'a.q-account-back:hover,a.about-back:hover,.quello-back-nav a:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--surface-hover);text-decoration:none}' +
+      // === global anti-stick layer: buttons never touch anything ===
+      // 1) every known button-row container is a flex row with a guaranteed gap
+      ':where(.btn-row,.creator-button-row,.creator-actions,.creator-toolbar,.header-tools,.q-account-actions,.about-nav-actions,.legal-nav-actions,.global-board-actions,.feedback-actions,.global-board-updated-row,.ach-share-row,.creator-force-leave .creator-button-row){display:flex;flex-wrap:wrap;gap:10px;align-items:center}' +
+      // 2) vertical breathing room around every button (zero-specificity: real margins win)
+      ':where(button):where([class]){margin-block:4px}' +
+      // 3) horizontal breathing between adjacent buttons in plain block flow
+      ':where(button + button){margin-inline-start:8px}' +
+      // 4) stacked cards/boxes in the admin drawer and on account pages keep distance
+      '.creator-console-content > * + *{margin-top:16px}' +
+      '.creator-force-leave > * + *{margin-top:10px}' +
+      '.creator-form-field{margin:0 0 12px}' +
+      '.q-account-main > * + *{margin-top:14px}' +
+      '.q-account-main .q-account-hero{margin-top:0}' +
+      // anti-stick: button rows never touch each other or neighbouring cards
+      '.btn-row,.creator-button-row,.creator-actions,.creator-toolbar,.creator-force-leave .creator-button-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}' +
+      '.creator-form-field{margin:0 0 12px}' +
+      '.creator-console-content > * + *{margin-top:16px}' +
+      '.creator-force-leave > * + *{margin-top:10px}' +
+      '.creator-force-leave .creator-form-field{margin-bottom:4px}' +
+      '.q-account-main > * + *{margin-top:14px}' +
+      '.quello-back-nav{margin:0 0 20px}' +
       // round Admin Panel button: the text glyph rode high — replace it with a perfectly centered SVG
       'body .creator-fab{display:inline-grid;place-items:center;padding:0}' +
-      'body .creator-fab::before{content:"";display:block;width:100%;height:100%;background:center/26px 26px no-repeat url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 3l1.9 5.7a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z%27/%3E%3C/svg%3E")}' +
-      '@media(max-width:620px){body .creator-fab::before{background-size:23px 23px}}' +
+      // the inline SVG icon comes from creator-console.js; the old text glyph must not paint twice
+      'body .creator-fab::before{content:none!important}' +
+      '.creator-fab .creator-fab-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
+      '.creator-fab svg{width:24px;height:24px;color:#fff;filter:drop-shadow(0 1px 6px rgba(255,255,255,.25))}' +
       // admin panel action rows never stick together
       '.creator-actions,.creator-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center}' +
       // header action containers never stick together

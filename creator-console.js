@@ -1001,7 +1001,7 @@
       }
       leaveStatus.textContent = '';
       try {
-        const result = await request('/api/creator/force-leave', { method: 'POST', body: { server_id: Number(serverSelect.value), reason } });
+        const result = await request('/api/creator/force-leave', { method: 'POST', body: { server_id: serverSelect.value, reason } });
         toast(result.announced ? ownerText('forceDone').replace('{name}', result.guild) : ownerText('forceSilent'));
         loadOwnerActions();
       } catch (error) {
@@ -1800,7 +1800,9 @@
       return;
     }
 
-    const button = el('button', 'creator-fab', '✦ ' + tr('button'));
+    const FAB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.7a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>';
+    const button = el('button', 'creator-fab');
+    button.innerHTML = FAB_ICON + '<span class="creator-fab-label">' + tr('button') + '</span>';
 
     button.id = 'quello-creator-floating';
     button.type = 'button';
