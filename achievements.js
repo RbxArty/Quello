@@ -11,6 +11,7 @@ de:{eyebrow:'QUELLO-ERFOLGE',title:'Erfolge',intro:'Sammle Banner für deine Akt
 fr:{eyebrow:'SUCCÈS QUELLO',title:'Succès',intro:'Collectionne les bannières grâce à ta participation aux Questions du jour. Les succès débloqués arrivent en MP avec leur bannière.',loading:'Chargement des succès…',error:'Impossible de charger les succès. Réessaie plus tard.',answers:'Réponses QOTD',streak:'Série de réponses',unlockedStat:'Succès débloqués',ofTotal:'sur {total}',all:'Tous',signIn:'Connecte-toi via le tableau de bord pour suivre ta progression et débloquer ces bannières.',signInBtn:'Se connecter avec Discord',locked:'Verrouillé',unlockedLabel:'Débloqué',unlockedOn:'Débloqué {date}',progress:'{current}/{target}',pending:'Succès spécial — conditions pas encore configurées.',back:'← Retour au tableau de bord',cat_participation:'Participation',cat_consistency:'Régularité / Séries',cat_special:'Spéciaux',cat_milestones:'Jalons',rar_common:'Commun',rar_uncommon:'Inhabituel',rar_rare:'Rare',rar_epic:'Épique',rar_legendary:'Légendaire',rar_special:'Spécial',profilePublic:'Profil public',showAnswers:'Afficher les réponses QOTD',showQuestions:'Afficher les questions publiées',showAchievements:'Afficher les succès',profileShare:'Partager le profil',profileCopied:'Lien du profil copié !',profileView:'Ouvrir le profil public',profileId:'ID Discord'},
 it:{eyebrow:'TRAGUARDI QUELLO',title:'Traguardi',intro:'Colleziona i banner grazie alla tua attività nelle Domande del giorno. I traguardi sbloccati arrivano in DM con il loro banner.',loading:'Caricamento dei traguardi…',error:'Impossibile caricare i traguardi. Riprova più tardi.',answers:'Risposte QOTD',streak:'Serie di risposte',unlockedStat:'Traguardi sbloccati',ofTotal:'su {total}',all:'Tutti',signIn:'Accedi tramite la dashboard per monitorare i progressi e sbloccare questi banner.',signInBtn:'Accedi con Discord',locked:'Bloccato',unlockedLabel:'Sbloccato',unlockedOn:'Sbloccato {date}',progress:'{current}/{target}',pending:'Traguardo speciale — condizioni non ancora configurate.',back:'← Torna alla dashboard',cat_participation:'Partecipazione',cat_consistency:'Costanza / Serie',cat_special:'Speciali',cat_milestones:'Traguardi',rar_common:'Comune',rar_uncommon:'Non comune',rar_rare:'Raro',rar_epic:'Epico',rar_legendary:'Leggendario',rar_special:'Speciale',profilePublic:'Profilo pubblico',showAnswers:'Mostra risposte QOTD',showQuestions:'Mostra domande pubblicate',showAchievements:'Mostra traguardi',profileShare:'Condividi il profilo',profileCopied:'Link del profilo copiato!',profileView:'Apri il profilo pubblico',profileId:'ID Discord'}};
 const RARITY_COLORS={common:'#9aa4b8',uncommon:'#57d98e',rare:'#5885ff',epic:'#a855f7',legendary:'#f5b942',special:'#8b5cf6'};
+const RARITY_RANK={common:0,uncommon:1,rare:2,epic:3,legendary:4,special:5};
 const CATEGORIES=['participation','consistency','special','milestones'];
 const LOCALES={en:'en-GB',ru:'ru-RU',de:'de-DE',fr:'fr-FR',it:'it-IT'};
 const $=id=>document.getElementById(id);
@@ -206,14 +207,17 @@ function renderGrid(){
       };
     });
   items.sort((a,b)=>{
+    const ra=RARITY_RANK[a.rarity]!==undefined?RARITY_RANK[a.rarity]:9;
+    const rb=RARITY_RANK[b.rarity]!==undefined?RARITY_RANK[b.rarity]:9;
+    if(ra!==rb)return ra-rb;
     if(a.unlocked!==b.unlocked)return a.unlocked?-1:1;
     if(a.unlocked&&b.unlocked){
       const da=parseUnlockedAt(a.unlocked_at),db=parseUnlockedAt(b.unlocked_at);
       if(da&&db&&da.getTime()!==db.getTime())return db.getTime()-da.getTime();
     }
-    const ra=a.target?Math.min(a.current/a.target,1):0;
-    const rb=b.target?Math.min(b.current/b.target,1):0;
-    if(ra!==rb)return rb-ra;
+    const ra2=a.target?Math.min(a.current/a.target,1):0;
+    const rb2=b.target?Math.min(b.current/b.target,1):0;
+    if(ra2!==rb2)return rb2-ra2;
     return a.name.localeCompare(b.name,LOCALES[lang]||'en');
   });
   if(!items.length){

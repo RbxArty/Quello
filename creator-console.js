@@ -401,15 +401,17 @@
     if (!links) return;
     if (links.querySelector('[data-creator-console-entry]')) return;
 
-    const divider = el('div', 'side-divider');
-    const label = el('div', 'side-section-label', tr('section'));
-    const button = el('button', 'side-action creator-console-entry');
+    // The shared drawer has two dialects: the dashboard's .side-action family
+    // and site-menu.js's .qsm-link family. Render the entry natively for each
+    // so the button looks the same everywhere.
+    const qsm = links.classList.contains('qsm-links');
+    const button = el('button', (qsm ? 'qsm-link ' : 'side-action ') + 'creator-console-entry');
 
     button.type = 'button';
     button.dataset.creatorConsoleEntry = '1';
 
     const SPARK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.7a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>';
-    const sparkIcon = el('span', 'side-action-icon');
+    const sparkIcon = el('span', qsm ? 'qsm-icon' : 'side-action-icon');
     sparkIcon.innerHTML = SPARK_SVG;
     button.append(
       sparkIcon,
@@ -417,7 +419,15 @@
     );
 
     button.addEventListener('click', openConsole);
-    links.append(divider, label, button);
+    const sectionLabel = el('div', (qsm ? 'qsm-label' : 'side-section-label'), tr('section'));
+    sectionLabel.dataset.creatorConsoleLabel = '1';
+    if (qsm) {
+      links.append(sectionLabel, button);
+    } else {
+      const divider = el('div', 'side-divider');
+      divider.dataset.creatorConsoleDivider = '1';
+      links.append(divider, sectionLabel, button);
+    }
   }
 
   function makeDrawer() {
@@ -1831,12 +1841,9 @@
     );
 
     if (oldButton) {
-      const divider = oldButton.previousElementSibling;
-      const label = divider?.previousElementSibling;
-
+      oldButton.parentElement?.querySelector('[data-creator-console-label]')?.remove();
+      oldButton.parentElement?.querySelector('[data-creator-console-divider]')?.remove();
       oldButton.remove();
-      divider?.remove();
-      label?.remove();
     }
 
     if (creator) {
