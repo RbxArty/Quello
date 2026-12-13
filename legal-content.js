@@ -3,7 +3,7 @@
 window.QUELLO_LEGAL = {
   "dates": {
     "effective": "2026-09-13",
-    "updated": "2026-12-10"
+    "updated": "2026-12-13"
   },
   "ui": {
     "en": {
@@ -400,7 +400,14 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Unified profiles, portals and analytics",
+            [
+              "p",
+              "Signing in to the website with Discord OAuth2 creates one unified Quello profile linked to your Discord User ID. What other people can see on it is governed entirely by your privacy settings, which are enforced on the server. A public Server Portal and a listing in the public server directory are enabled only by the server owner and can be disabled at any time; disabling them immediately stops public access to that data. Public analytics show aggregate numbers only. You remain responsible for the content you submit; archived answer texts are private by default and can be deleted on request."
+            ]
+          ]]
       },
       "ru": {
         "cards": [
@@ -688,7 +695,14 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Единые профили, порталы и аналитика",
+            [
+              "p",
+              "Вход на сайт через Discord OAuth2 создаёт единый профиль Quello, привязанный к вашему Discord User ID. То, что видят другие люди, полностью определяется вашими настройками приватности, которые применяются на сервере. Публичный портал сервера и листинг в публичном каталоге включаются только владельцем сервера и могут быть отключены в любой момент; отключение немедленно прекращает публичный доступ к этим данным. Публичная аналитика показывает только агрегированные числа. Вы по-прежнему отвечаете за отправляемый контент; тексты ответов в архиве приватны по умолчанию и могут быть удалены по запросу."
+            ]
+          ]]
       },
       "de": {
         "cards": [
@@ -976,7 +990,14 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Einheitliche Profile, Portale und Analysen",
+            [
+              "p",
+              "Die Anmeldung auf der Website mit Discord OAuth2 erstellt ein einheitliches Quello-Profil, das mit deiner Discord-Benutzer-ID verknüpft ist. Was andere davon sehen können, wird vollständig durch deine Datenschutzeinstellungen bestimmt, die serverseitig erzwungen werden. Ein öffentliches Server-Portal und ein Eintrag im öffentlichen Serververzeichnis werden nur vom Serverinhaber aktiviert und können jederzeit deaktiviert werden; eine Deaktivierung beendet den öffentlichen Zugriff auf diese Daten sofort. Öffentliche Analysen zeigen ausschließlich aggregierte Zahlen. Du bleibst für die von dir eingereichten Inhalte verantwortlich; archivierte Antworttexte sind standardmäßig privat und können auf Anfrage gelöscht werden."
+            ]
+          ]]
       },
       "fr": {
         "cards": [
@@ -1264,7 +1285,14 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Profils unifiés, portails et analytique",
+            [
+              "p",
+              "La connexion au site via Discord OAuth2 crée un profil Quello unique lié à ton identifiant Discord. Ce que les autres peuvent voir dépend entièrement de tes réglages de confidentialité, appliqués côté serveur. Un portail public de serveur et unlistage dans l’annuaire public sont activés uniquement par le propriétaire du serveur et peuvent être désactivés à tout moment ; la désactivation arrête immédiatement l’accès public à ces données. L’analytique publique montre uniquement des chiffres agrégés. Tu restes responsable du contenu que tu soumets ; les textes de réponses archivés sont privés par défaut et peuvent être supprimés sur demande."
+            ]
+          ]]
       },
       "it": {
         "cards": [
@@ -1552,7 +1580,14 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Profili unificati, portali e analisi",
+            [
+              "p",
+              "L’accesso al sito con Discord OAuth2 crea un profilo Quello unico collegato al tuo ID Discord. Ciò che gli altri possono vedere è determinato interamente dalle tue impostazioni di privacy, applicate sul server. Un portale pubblico del server e un inserimento nel catalogo pubblico sono attivati solo dal proprietario del server e possono essere disattivati in qualsiasi momento; la disattivazione interrompe immediatamente l’accesso pubblico a tali dati. Le analisi pubbliche mostrano solo numeri aggregati. Sei comunque responsabile dei contenuti che invii; i testi delle risposte archiviate sono privati per impostazione predefinita e possono essere eliminati su richiesta."
+            ]
+          ]]
       }
     },
     "privacy": {
@@ -1563,8 +1598,8 @@ window.QUELLO_LEGAL = {
             "We never sell or rent data and never use it for advertising."
           ],
           [
-            "Message text isn’t stored",
-            "Answers in QOTD threads are counted by author and time only."
+            "Answers stay private",
+            "Answer texts are stored only for the author’s personal archive — hidden from everyone else by default."
           ],
           [
             "Minimal sign-in",
@@ -1612,7 +1647,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "note",
-                "The text of those messages is not stored."
+                "The text of those messages is stored only for the author’s private answer archive; it is never shown to other users unless the author turns on the answer-archive privacy setting, and it can be deleted on request."
               ],
               [
                 "h3",
@@ -1948,7 +1983,18 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Profiles, portals and analytics",
+            [
+              "p",
+              "If you sign in to the website with Discord OAuth2, Quello creates one unified profile linked to your Discord User ID. Your profile page can show your Discord identity, avatar and banner, statistics, achievements, activity and a personal answer archive. Each part is governed by its own privacy setting, all of them are enforced on the server, and changing a setting immediately removes the corresponding data from public caches. You can also opt out of public leaderboards entirely."
+            ],
+            [
+              "p",
+              "Server owners can enable a public Server Portal (off by default) that shows the server’s description, statistics, a member leaderboard that respects every member’s privacy settings, the archive of published questions (question text, date, category and answer counts — not answer contents) and a Discord invite. The public server directory lists only servers with an enabled portal. Public analytics pages show aggregate numbers only and never expose individual users or private content."
+            ]
+          ]]
       },
       "ru": {
         "cards": [
@@ -1957,8 +2003,8 @@ window.QUELLO_LEGAL = {
             "Мы не продаём и не сдаём данные в аренду и не используем их для рекламы."
           ],
           [
-            "Текст сообщений не хранится",
-            "Ответы в ветках QOTD учитываются только по автору и времени."
+            "Ответы остаются приватными",
+            "Тексты ответов хранятся только в личном архиве автора — по умолчанию скрыты от всех остальных."
           ],
           [
             "Минимум при входе",
@@ -2006,7 +2052,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "note",
-                "Текст этих сообщений не хранится."
+                "Текст этих сообщений сохраняется только в личном архиве ответов автора; другим пользователям он не показывается, если автор не включил соответствующую настройку приватности, и может быть удалён по запросу."
               ],
               [
                 "h3",
@@ -2342,7 +2388,18 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Профили, порталы и аналитика",
+            [
+              "p",
+              "Если вы входите на сайт через Discord OAuth2, Quello создаёт единый профиль, привязанный к вашему Discord User ID. Страница профиля может показывать вашу личность Discord, аватар и баннер, статистику, достижения, активность и личный архив ответов. Каждая часть управляется собственной настройкой приватности; все настройки применяются на сервере, а их изменение немедленно убирает соответствующие данные из публичных кэшей. Вы также можете полностью исключить себя из публичных лидербордов."
+            ],
+            [
+              "p",
+              "Владельцы серверов могут включить публичный портал сервера (по умолчанию выключен): описание сервера, статистику, лидерборд участников (с учётом настроек приватности каждого), архив опубликованных вопросов (текст вопроса, дата, категория и число ответов — но не содержимое ответов) и приглашение в Discord. Публичный каталог показывает только серверы с включённым порталом. Страницы публичной аналитики показывают только агрегированные числа и никогда не раскрывают отдельных пользователей или приватный контент."
+            ]
+          ]]
       },
       "de": {
         "cards": [
@@ -2351,8 +2408,8 @@ window.QUELLO_LEGAL = {
             "Wir verkaufen oder vermieten keine Daten und nutzen sie nicht für Werbung."
           ],
           [
-            "Nachrichtentext wird nicht gespeichert",
-            "Antworten in QOTD-Threads werden nur nach Autor und Zeit gezählt."
+            "Antworten bleiben privat",
+            "Antworttexte werden nur für das persönliche Archiv des Autors gespeichert — standardmäßig für alle anderen ausgeblendet."
           ],
           [
             "Minimale Anmeldung",
@@ -2400,7 +2457,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "note",
-                "Der Text dieser Nachrichten wird nicht gespeichert."
+                "Der Text dieser Nachrichten wird nur für das private Antwortarchiv des Autors gespeichert; anderen Nutzern wird er nicht angezeigt, es sei denn, der Autor aktiviert die entsprechende Datenschutzeinstellung, und er kann auf Anfrage gelöscht werden."
               ],
               [
                 "h3",
@@ -2438,7 +2495,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "p",
-                "Quello speichert die auf einem Server freigeschalteten Erfolge eines Mitglieds und das Freischaltdatum. Der Fortschritt wird anhand eindeutiger QOTD-Teilnahmen und UTC-Antwortserien berechnet. Serveradministratoren können Erfolgskategorien aktivieren oder deaktivieren; jedes Mitglied kann Direktnachrichten zu freigeschalteten Erfolgen ein- oder ausschalten. Der Text von Diskussionsnachrichten wird für das Erfolgssystem nicht gespeichert."
+                "Quello speichert die auf einem Server freigeschalteten Erfolge eines Mitglieds und das Freischaltdatum. Der Fortschritt wird anhand eindeutiger QOTD-Teilnahmen und UTC-Antwortserien berechnet. Serveradministratoren können Erfolgskategorien aktivieren oder deaktivieren; jedes Mitglied kann Direktnachrichten zu freigeschalteten Erfolgen ein- oder ausschalten. Für das Erfolgssystem zählt Quello die Antworten (Autor, Zeit, Server); die Antworttexte liegen separat im privaten Archiv des Autors."
               ],
               [
                 "h3",
@@ -2736,7 +2793,18 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Profile, Portale und Analysen",
+            [
+              "p",
+              "Wenn du dich mit Discord OAuth2 auf der Website anmeldest, erstellt Quello ein einheitliches Profil, das mit deiner Discord-Benutzer-ID verknüpft ist. Die Profilseite kann deine Discord-Identität, Avatar und Banner, Statistiken, Erfolge, Aktivität und ein persönliches Antwortarchiv zeigen. Jeder Teil hat eine eigene Datenschutzeinstellung; alle werden serverseitig erzwungen, und jede Änderung entfernt die entsprechenden Daten sofort aus öffentlichen Caches. Du kannst dich auch vollständig aus öffentlichen Bestenlisten ausschließen."
+            ],
+            [
+              "p",
+              "Serverinhaber können ein öffentliches Server-Portal aktivieren (standardmäßig aus): Serverbeschreibung, Statistiken, eine Mitglieder-Bestenliste (unter Beachtung der Privatsphäre-Einstellungen jedes Mitglieds), das Archiv veröffentlichter Fragen (Frage, Datum, Kategorie und Antwortanzahl — aber keine Antwortinhalte) und eine Discord-Einladung. Das öffentliche Serververzeichnis listet nur Server mit aktiviertem Portal. Öffentliche Analyseseiten zeigen ausschließlich aggregierte Zahlen und niemals einzelne Nutzer oder private Inhalte."
+            ]
+          ]]
       },
       "fr": {
         "cards": [
@@ -2745,8 +2813,8 @@ window.QUELLO_LEGAL = {
             "Nous ne vendons ni ne louons de données et ne les utilisons pas à des fins publicitaires."
           ],
           [
-            "Texte des messages non conservé",
-            "Les réponses dans les fils QOTD sont comptées uniquement par auteur et par heure."
+            "Les réponses restent privées",
+            "Les textes des réponses sont conservés uniquement pour l’archive personnelle de l’auteur — masqués de tous les autres par défaut."
           ],
           [
             "Connexion minimale",
@@ -2794,7 +2862,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "note",
-                "Le texte de ces messages n’est pas conservé."
+                "Le texte de ces messages est conservé uniquement pour l’archive privée des réponses de l’auteur ; il n’est jamais montré aux autres utilisateurs, sauf si l’auteur active le réglage de confidentialité correspondant, et il peut être supprimé sur demande."
               ],
               [
                 "h3",
@@ -3130,7 +3198,18 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Profils, portails et analytique",
+            [
+              "p",
+              "Si tu te connectes au site via Discord OAuth2, Quello crée un profil unique lié à ton identifiant Discord. La page de profil peut afficher ton identité Discord, ton avatar et ta bannière, tes statistiques, tes succès, ton activité et une archive personnelle de tes réponses. Chaque partie possède son propre réglage de confidentialité, tous appliqués côté serveur, et toute modification retire immédiatement les données correspondantes des caches publics. Tu peux aussi te retirer entièrement des classements publics."
+            ],
+            [
+              "p",
+              "Les propriétaires de serveurs peuvent activer un portail public (désactivé par défaut) : description du serveur, statistiques, un classement des membres (respectant les réglages de chacun), l’archive des questions publiées (texte de la question, date, catégorie et nombre de réponses — pas leur contenu) et une invitation Discord. L’annuaire public ne liste que les serveurs dont le portail est activé. Les pages d’analytique publiques montrent uniquement des chiffres agrégés, jamais d’utilisateurs individuels ni de contenu privé."
+            ]
+          ]]
       },
       "it": {
         "cards": [
@@ -3139,8 +3218,8 @@ window.QUELLO_LEGAL = {
             "Non vendiamo né affittiamo dati e non li usiamo per la pubblicità."
           ],
           [
-            "Il testo dei messaggi non è salvato",
-            "Le risposte nei thread QOTD sono contate solo per autore e orario."
+            "Le risposte restano private",
+            "I testi delle risposte sono salvati solo per l’archivio personale dell’autore — nascosti a tutti gli altri per impostazione predefinita."
           ],
           [
             "Accesso minimo",
@@ -3188,7 +3267,7 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "note",
-                "Il testo di quei messaggi non viene salvato."
+                "Il testo di quei messaggi viene salvato solo per l’archivio privato delle risposte dell’autore; non viene mai mostrato ad altri utenti, a meno che l’autore non attivi l’apposita impostazione di privacy, e può essere eliminato su richiesta."
               ],
               [
                 "h3",
@@ -3524,7 +3603,18 @@ window.QUELLO_LEGAL = {
               ]
             ]
           ]
-        ]
+        ,
+          [
+            "Profili, portali e analisi",
+            [
+              "p",
+              "Se accedi al sito con Discord OAuth2, Quello crea un profilo unico collegato al tuo ID Discord. La pagina del profilo può mostrare la tua identità Discord, avatar e banner, statistiche, traguardi, attività e un archivio personale delle risposte. Ogni parte ha la propria impostazione di privacy, tutte applicate sul server, e ogni modifica rimuove immediatamente i dati corrispondenti dalle cache pubbliche. Puoi anche escluderti del tutto dalle classifiche pubbliche."
+            ],
+            [
+              "p",
+              "I proprietari dei server possono attivare un portale pubblico del server (disattivato per impostazione predefinita): descrizione, statistiche, una classifica dei membri (che rispetta le impostazioni di privacy di ciascuno), l’archivio delle domande pubblicate (testo, data, categoria e numero di risposte — non il loro contenuto) e un invito Discord. Il catalogo pubblico elenca solo i server con il portale attivo. Le pagine di analisi pubbliche mostrano solo dati aggregati, mai singoli utenti o contenuti privati."
+            ]
+          ]]
       }
     }
   }

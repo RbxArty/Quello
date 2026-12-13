@@ -1,0 +1,17 @@
+/* Copyright (c) 2026 Quello. All rights reserved. */
+/* Global Analytics (TZ 9): ecosystem stats and growth charts. */
+.analytics-shell{max-width:1000px;margin:0 auto;padding:24px 18px 60px}
+.analytics-topbar{max-width:1000px;margin:0 auto}
+.analytics-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.analytics-filter{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:linear-gradient(145deg,var(--surface),var(--surface-2));color:var(--text-2);font-size:.85rem;cursor:pointer;transition:border-color .18s ease,color .18s ease}
+.analytics-filter:hover{border-color:color-mix(in srgb,var(--accent) 48%,var(--line));color:var(--text-strong)}
+.analytics-filter.is-active{border-color:var(--accent);color:var(--text-strong);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.analytics-custom{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}
+.analytics-custom.is-hidden{display:none}
+.analytics-custom label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--text-2)}
+.analytics-custom input{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text-strong);padding:8px 10px}
+.analytics-section{margin-top:18px}
+.analytics-chart{display:flex;align-items:flex-end;gap:3px;height:130px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,var(--surface),var(--surface-2));margin-bottom:14px}
+.analytics-bar{position:relative;flex:1;min-width:3px;border-radius:4px 4px 2px 2px;background:var(--accent)}
+.analytics-bar:hover{filter:brightness(1.25)}
+@media (max-width:640px){.analytics-chart{height:90px}}

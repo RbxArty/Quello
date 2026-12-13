@@ -327,3 +327,8 @@ button:focus-visible {
 .quello-back-bar:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:600px){.quello-back-bar{min-height:50px;font-size:14px;padding:12px 16px;border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.quello-back-bar{transition:none}}
+
+/* Changelog: collapsed extras (TZ 25.4) */
+#changelog .changelog-extra.is-hidden{display:none}
+#changelog .changelog-expand{margin:18px auto 0;display:block}
+#changelog .changelog-expand.is-hidden{display:none}

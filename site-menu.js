@@ -31,19 +31,19 @@
 
   var L = {
     en: { open: 'Open menu', close: 'Close menu', nav: 'NAVIGATION', docs: 'Documentation', dash: 'Dashboard', profile: 'Profile',
-      quello: 'QUELLO', about: 'About the Creator', feedback: 'Feedback Center', discovery: 'Server Discovery', ach: 'Achievements',
+      quello: 'QUELLO', about: 'About the Creator', feedback: 'Feedback Center', discovery: 'Server Discovery', ach: 'Achievements', telegram: 'Telegram of the Creator',
       legal: 'LEGAL', terms: 'Terms of Service', privacy: 'Privacy Policy' },
     ru: { open: 'Открыть меню', close: 'Закрыть меню', nav: 'НАВИГАЦИЯ', docs: 'Документация', dash: 'Панель управления', profile: 'Профиль',
-      quello: 'QUELLO', about: 'О создателе', feedback: 'Центр отзывов', discovery: 'Поиск серверов', ach: 'Достижения',
+      quello: 'QUELLO', about: 'О создателе', feedback: 'Центр отзывов', discovery: 'Поиск серверов', ach: 'Достижения', telegram: 'Telegram создателя',
       legal: 'ПРАВОВАЯ ИНФОРМАЦИЯ', terms: 'Условия использования', privacy: 'Политика конфиденциальности' },
     de: { open: 'Menü öffnen', close: 'Menü schließen', nav: 'NAVIGATION', docs: 'Dokumentation', dash: 'Dashboard', profile: 'Profil',
-      quello: 'QUELLO', about: 'Über den Ersteller', feedback: 'Feedback-Center', discovery: 'Server entdecken', ach: 'Erfolge',
+      quello: 'QUELLO', about: 'Über den Ersteller', feedback: 'Feedback-Center', discovery: 'Server entdecken', ach: 'Erfolge', telegram: 'Telegram des Erstellers',
       legal: 'RECHTLICHES', terms: 'Nutzungsbedingungen', privacy: 'Datenschutzrichtlinie' },
     fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', nav: 'NAVIGATION', docs: 'Documentation', dash: 'Tableau de bord', profile: 'Profil',
-      quello: 'QUELLO', about: 'À propos du créateur', feedback: 'Centre de retours', discovery: 'Découverte de serveurs', ach: 'Succès',
+      quello: 'QUELLO', about: 'À propos du créateur', feedback: 'Centre de retours', discovery: 'Découverte de serveurs', ach: 'Succès', telegram: 'Telegram du créateur',
       legal: 'MENTIONS LÉGALES', terms: "Conditions d'utilisation", privacy: 'Politique de confidentialité' },
     it: { open: 'Apri il menu', close: 'Chiudi il menu', nav: 'NAVIGAZIONE', docs: 'Documentazione', dash: 'Dashboard', profile: 'Profilo',
-      quello: 'QUELLO', about: 'Info sul creatore', feedback: 'Centro feedback', discovery: 'Scopri i server', ach: 'Traguardi',
+      quello: 'QUELLO', about: 'Info sul creatore', feedback: 'Centro feedback', discovery: 'Scopri i server', ach: 'Traguardi', telegram: 'Telegram del creatore',
       legal: 'NOTE LEGALI', terms: 'Termini di servizio', privacy: 'Informativa sulla privacy' }
   };
 
@@ -118,6 +118,7 @@
         '<a class="qsm-link" href="feedback.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>' + esc(t.feedback) + '</span></a>' +
         '<a class="qsm-link" href="server-discovery.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><span>' + esc(t.discovery) + '</span></a>' +
         '<a class="qsm-link" href="achievements.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><span>' + esc(t.ach) + '</span></a>' +
+        '<a class="qsm-link" href="https://t.me/RbxArty_YT" target="_blank" rel="noopener noreferrer"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-2.2 17.2a1.2 1.2 0 0 1-1.9.8L12 17.5l-3.4 3.3c-.7.7-1.9.3-2-.7L5.5 15 2.6 13c-1-.6-.8-2 .3-2.4L20 2.6c.9-.3 1.9.5 2 1.4Z"/><path d="m12 17.5 8-13.5"/></svg></span><span>' + esc(t.telegram) + '</span></a>' +
         '<div class="side-divider"></div>' +
         '<div class="qsm-label">' + esc(t.legal) + '</div>' +
         '<a class="qsm-link" href="terms.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><span>' + esc(t.terms) + '</span></a>' +

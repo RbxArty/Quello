@@ -35,3 +35,33 @@
 .q-account-page .qsm-links .creator-console-entry{width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:9px;display:flex;align-items:center;gap:11px;background:transparent;color:var(--text-3);font:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer;transition:background .16s ease,color .16s ease}
 .q-account-page .qsm-links .creator-console-entry:hover,.q-account-page .qsm-links .creator-console-entry:focus-visible{background:var(--surface-hover,var(--surface-2));color:var(--text-strong);outline:none}
 .q-account-page .qsm-links .creator-console-entry .side-action-icon{width:22px;display:inline-flex;justify-content:center;flex:0 0 22px}
+
+/* ---- Unified Profile sections (TZ 4.4): activity, answer archive, privacy ---- */
+.profile-section{margin-top:18px}
+.profile-activity-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.profile-activity-cell{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,var(--surface),var(--surface-2))}
+.profile-activity-cell strong{font-size:1.35rem;color:var(--text-strong)}
+.profile-activity-cell span{font-size:.8rem;color:var(--text-2)}
+.profile-chart{display:flex;align-items:flex-end;gap:3px;height:120px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,var(--surface),var(--surface-2))}
+.profile-chart-bar{position:relative;flex:1;min-height:4%;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--accent) 22%,var(--surface-2))}
+.profile-chart-bar.is-active{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 35%,transparent))}
+.profile-chart-bar:hover{filter:brightness(1.25)}
+.profile-chart-tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text-strong);font-size:.72rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease}
+.profile-chart-bar:hover .profile-chart-tip{opacity:1}
+.profile-answer-card{display:flex;flex-direction:column;gap:6px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,var(--surface),var(--surface-2))}
+.profile-answer-q{font-weight:700;color:var(--text-strong)}
+.profile-answer-text{color:var(--text-2)}
+.profile-answer-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.78rem;color:var(--text-2)}
+.profile-answer-meta a{color:var(--accent)}
+.profile-more{margin-top:12px}
+.profile-more.is-hidden{display:none}
+.profile-privacy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-bottom:14px}
+.profile-privacy-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,var(--surface),var(--surface-2));cursor:pointer;transition:border-color .18s ease}
+.profile-privacy-row:hover{border-color:color-mix(in srgb,var(--accent) 48%,var(--line))}
+.profile-privacy-row input[type="checkbox"]{flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.profile-privacy-text{display:flex;flex-direction:column;gap:2px}
+.profile-privacy-text strong{font-size:.92rem;color:var(--text-strong)}
+.profile-privacy-text small{font-size:.76rem;color:var(--text-2)}
+.profile-privacy-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.profile-privacy-status{font-size:.85rem;color:var(--text-2)}
+.profile-privacy.is-hidden{display:none}
