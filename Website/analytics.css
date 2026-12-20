@@ -15,3 +15,9 @@
 .analytics-bar{position:relative;flex:1;min-width:3px;border-radius:4px 4px 2px 2px;background:var(--accent)}
 .analytics-bar:hover{filter:brightness(1.25)}
 @media (max-width:640px){.analytics-chart{height:90px}}
+
+/* Delta chip vs previous period (comparison feature). */
+.analytics-delta{display:block;font-size:12px;font-weight:600;font-style:normal;margin-top:2px}
+.analytics-delta.up{color:#57d98e}
+.analytics-delta.down{color:#ff7a7a}
+.analytics-png{margin-top:14px}

@@ -9,7 +9,7 @@
   var NOTE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7v6c0 4.4 3.1 7.6 9 9 5.9-1.4 9-4.6 9-9V7l-9-4Z M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var $ = function (id) { return document.getElementById(id); };
 
-  function esc(s) { var d = document.createElement('div'); d.textContent = String(s); return d.innerHTML; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmt(s) {
     return esc(s)
       .replace(/(^|[^\w\/])(\/[a-z_]{2,})(?![\w\/])/g, '$1<code>$2</code>')

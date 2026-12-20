@@ -1,0 +1,24 @@
+# Secrets
+token.txt
+.env
+
+# Local database
+qotd.db
+*.db
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE
+.idea/
+.vscode/
+
+# Runtime backups
+backups/
+*.audit-spool.sqlite3*
+
+# Generated phone package
+dist/

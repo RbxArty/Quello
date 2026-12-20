@@ -11,10 +11,6 @@
 .profile-user-card #profileIntro,.profile-user-card #profileStatus{color:var(--text-2)}
 .profile-user-card.has-discord-banner #profileIntro,.profile-user-card.has-discord-banner #profileStatus{color:rgba(255,255,255,.88)}
 .profile-user-card #profileStatus:empty{display:none}
-.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
-.profile-stat{padding:22px 18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:center;box-shadow:var(--shadow-card);min-width:0}
-.profile-stat strong{display:block;color:var(--text-strong);font-size:clamp(1.5rem,4vw,2.3rem);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.profile-stat span{display:block;margin-top:6px;color:var(--text-3);font-size:13px}
 .profile-achievements{margin-top:18px;padding:22px}
 .profile-achievements h2{margin:0;color:var(--text-strong);font-size:19px}
 .profile-achievements .global-board-card-head p{margin:5px 0 0;color:var(--text-3);font-size:13px}
@@ -24,7 +20,7 @@
 .profile-error{color:#ff8d9a!important}
 #profileBack{color:var(--accent-text);font-weight:700;text-decoration:none}
 #profileBack:hover{text-decoration:underline}
-@media(max-width:620px){.profile-stats{grid-template-columns:1fr}.profile-identity{flex-direction:column;text-align:center}.profile-identity h1{text-align:center}.profile-identity p{text-align:center}.profile-achievements{padding:18px}}
+@media(max-width:620px){.profile-identity{flex-direction:column;text-align:center}.profile-identity h1{text-align:center}.profile-identity p{text-align:center}.profile-achievements{padding:18px}}
 .profile-achievements .global-board-card-head{display:flex;align-items:center;gap:13px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .profile-achievements .global-board-card-head>span{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;background:var(--surface-active);color:var(--accent-text);font-size:20px}
 
@@ -65,3 +61,27 @@
 .profile-privacy-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .profile-privacy-status{font-size:.85rem;color:var(--text-2)}
 .profile-privacy.is-hidden{display:none}
+
+/* Collapsible answer cards (TZ: компактные карточки) */
+.profile-answer-card{padding:0;overflow:hidden}
+.profile-answer-head{display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px;background:transparent;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.profile-answer-head .profile-answer-q{flex:1;font-weight:700;color:var(--text-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-answer-chev{color:var(--text-2);transition:transform .18s ease}
+.profile-answer-card.is-open .profile-answer-chev{transform:rotate(180deg)}
+.profile-answer-body{display:none;padding:0 14px 12px}
+.profile-answer-card.is-open .profile-answer-body{display:block}
+.profile-answers-search{width:100%;margin:12px 0 2px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text-strong);font-size:14px;outline:none;transition:border-color .18s ease,box-shadow .18s ease}
+.profile-answers-search:focus{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.profile-more-row{display:flex;gap:10px;margin-top:12px}
+.profile-more.is-hidden,.profile-more-row .is-hidden{display:none}
+
+/* Visual polish (TZ: улучшить визуал профиля) */
+.profile-user-card{position:relative;overflow:hidden;border-radius:20px}
+.profile-user-card:after{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent);opacity:.6}
+.profile-identity{position:relative}
+.profile-identity:before{content:"";position:absolute;inset:-14px auto -14px -18px;width:150px;background:radial-gradient(circle at 30% 40%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 70%);pointer-events:none}
+.profile-activity-cell,.profile-answer-card,.profile-privacy-row{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.profile-activity-cell:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.profile-answer-card:hover,.profile-privacy-row:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.profile-achievement{transition:border-color .18s ease,color .18s ease}
+.profile-achievement:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}

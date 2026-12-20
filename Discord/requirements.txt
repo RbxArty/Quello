@@ -1,0 +1,5 @@
+disnake==2.12.1
+aiosqlite==0.22.1
+
+tzdata>=2025.2
+aiohttp>=3.9,<4

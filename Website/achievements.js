@@ -115,7 +115,8 @@ function bannerImage(item){
       const fallback=document.createElement('span');
       fallback.className='ach-missing';
       fallback.setAttribute('aria-hidden','true');
-      fallback.textContent='🏆';
+      fallback.classList.add('qi','qi-trophy');
+      fallback.textContent='';
       wrap.appendChild(fallback);
     }
   });

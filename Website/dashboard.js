@@ -369,6 +369,21 @@
 
   const guildApi = (path, options) => api('/api/guilds/' + encodeURIComponent(guildId) + path, options);
 
+  /* ---------------------------------------------- technical work banner */
+  function technicalWorkBanner() {
+    // Shown to everyone while Technical Work Mode is on, except Admin Panel
+    // roles (me.console_access) — they keep full access and see no banner.
+    if (!me || !me.technical_work || !me.technical_work.enabled || me.console_access) return null;
+    const reason = String(me.technical_work.reason || '').trim();
+    const card = el('section', { class: 'dash-card wide tw-banner', role: 'status' });
+    const iconWrap = el('span', { class: 'tw-banner-icon' });
+    const wrench = el('span', { class: 'qi qi-wrench' });
+    wrench.setAttribute('aria-hidden', 'true');
+    iconWrap.append(wrench);
+    card.append(iconWrap, el('span', { class: 'tw-banner-text', text: t('tw_banner', { reason: reason || t('tw_reason_none') }) }));
+    return card;
+  }
+
   /* ------------------------------------------------------------ the open server */
   function renderGuild() {
     rerender = renderGuild;
@@ -390,9 +405,9 @@
     if (!allowedTabs().includes(tab)) tab = 'settings';
 
     const badges = el('div', { class: 'badges' });
-    if (!isOwner()) badges.append(el('span', { class: 'badge-pill', text: '👁 ' + t('pick_moderator') }));
-    if (current.maintenance) badges.append(el('span', { class: 'badge-pill warn', text: '🛠 ' + t('b_maintenance') }));
-    if (current.lock) badges.append(el('span', { class: 'badge-pill warn', text: '🔒 ' + t('b_lock') }));
+    if (!isOwner()) { const pb = el('span', { class: 'badge-pill' }); const pi = el('span', { class: 'qi qi-eye', 'aria-hidden': 'true' }); pb.append(pi, document.createTextNode(' ' + t('pick_moderator'))); badges.append(pb); }
+    if (current.maintenance) { const mb = el('span', { class: 'badge-pill warn' }); const mi = el('span', { class: 'qi qi-wrench', 'aria-hidden': 'true' }); mb.append(mi, document.createTextNode(' ' + t('b_maintenance'))); badges.append(mb); }
+    if (current.lock) { const lb = el('span', { class: 'badge-pill warn' }); const li = el('span', { class: 'qi qi-lock', 'aria-hidden': 'true' }); lb.append(li, document.createTextNode(' ' + t('b_lock'))); badges.append(lb); }
 
     const bar = el('div', { class: 'tab-bar', role: 'tablist' }, ...allowedTabs().map(name =>
       el('button', {
@@ -420,6 +435,7 @@
           )
         ),
         badges),
+      technicalWorkBanner(),
       bar, panel);
 
     const renderers = { settings: renderSettings, qotds: renderQotds, suggestions: renderSuggestions, schedule: renderSchedule, leaderboard: renderStats, logs: renderLogs };
@@ -437,7 +453,9 @@
         icon(guild, 56),
         el('div', { class: 'dashboard-guild-title' }, el('h1', { text: guild.name }), el('p', { text: t('setup_title') }))),
       panel);
-    panel.append(el('div', { class: 'ro-banner', role: 'note', text: '✨ ' + t('setup_text') }));
+    panel.append(el('div', { class: 'ro-banner', role: 'note', text: '✦ ' + t('setup_text') }));
+    const setupBanner = technicalWorkBanner();
+    if (setupBanner) panel.append(setupBanner);
     renderSettings(panel);
     updateBar();
   }
@@ -445,7 +463,7 @@
   /* ------------------------------------------------------------ tab: settings */
   function renderSettings(panel) {
     const card = (titleKey, ...children) => el('section', { class: 'dash-card' }, el('h2', { text: t(titleKey) }), ...children);
-    if (readOnly()) panel.append(el('div', { class: 'ro-banner', role: 'note', text: '👁 ' + t('ro_banner') }));
+    if (readOnly()) { const rb = el('div', { class: 'ro-banner', role: 'note' }); const ri = el('span', { class: 'qi qi-eye' }); ri.setAttribute('aria-hidden', 'true'); rb.append(ri, document.createTextNode(' ' + t('ro_banner'))); panel.append(rb); }
     panel.append(
       el('div', { class: 'dash-grid' },
         card('sec_roles',
@@ -459,12 +477,84 @@
           toggleField('mention_here', 'f_here'),
           el('p', { class: 'hint', text: t('h_mentions') })),
         card('sec_language', languageField()),
-        card('sec_inactivity', inactivityField()),
+        card('sec_inactivity', inactivityField(), toggleField('weekly_summary', 'f_weekly_summary'), channelField('weekly_summary_channel', 'f_weekly_channel', 'h_weekly_channel')),
         detail.configured ? el('section', { class: 'dash-card wide state-card-controls' },
           el('h2', { text: t('sec_status') }),
           el('div', { class: 'state-controls' },
             statusSwitch('maintenance', 'st_maintenance', 'h_maintenance_control'),
             statusSwitch('lock', 'st_lock', 'h_lock_control'))) : null));
+    drawDangerZone(panel);
+  }
+
+  // Irreversible wipe on the main server dashboard page: only the exact
+  // guild owner / bot owner (the API's can_wipe flag, not dashboard-owner level).
+  function drawDangerZone(panel) {
+    if (!detail || !detail.can_wipe) return;
+    const card = el('section', { class: 'dash-card wide dash-danger-zone' });
+    card.append(el('h2', { text: t('wipe_title') }));
+    card.append(el('p', { class: 'hint', text: t('wipe_note') }));
+    const btn = el('button', { class: 'button danger', type: 'button', text: t('wipe_button') });
+    btn.addEventListener('click', async () => {
+      if (busy || !window.confirm(t('wipe_confirm'))) return;
+      busy = true; btn.disabled = true;
+      try {
+        const result = await guildApi('/wipe', { method: 'POST' });
+        const summary = result && result.summary ? Object.entries(result.summary).filter(([, n]) => n > 0).map(([k, n]) => k + ': ' + n).join(', ') : '';
+        toast(t('wipe_done') + (summary ? ' (' + summary + ')' : ''), 'ok');
+        rerender();
+      } catch (error) {
+        fail(error);
+      } finally {
+        busy = false; btn.disabled = false;
+      }
+    });
+    card.append(btn);
+    if (me && me.is_bot_owner) {
+      // Trash restore: bot owner only; batches come from the 7-day wipe trash.
+      card.append(el('h2', { text: t('undo_title') }));
+      const undoNote = el('p', { class: 'hint', text: t('undo_note') });
+      card.append(undoNote);
+      const undoRow = el('div', { class: 'btn-row' });
+      const undoSelect = el('select', { class: 'select' });
+      const undoBtn = el('button', { class: 'button ghost', type: 'button', text: t('undo_button') });
+      const loadBatches = async () => {
+        undoSelect.replaceChildren();
+        try {
+          const data = await api('/api/creator/wipe-batches');
+          const batches = Array.isArray(data.batches) ? data.batches : [];
+          if (!batches.length) { undoNote.textContent = t('undo_none'); undoBtn.disabled = true; return; }
+          undoNote.textContent = t('undo_note');
+          undoBtn.disabled = false;
+          batches.forEach(batch => {
+            const option = el('option', { text: '#' + batch.batch_id + ' · ' + batch.rows_count + ' × ' + t('undo_rows') + ' · ' + String(batch.trashed_at || '').slice(0, 10) });
+            option.value = batch.batch_id;
+            undoSelect.append(option);
+          });
+        } catch (error) {
+          undoNote.textContent = t('save_failed', { msg: error.message || '' });
+          undoBtn.disabled = true;
+        }
+      };
+      undoBtn.addEventListener('click', async () => {
+        const batch = undoSelect.value;
+        if (busy || !batch || !window.confirm(t('undo_confirm', { batch }))) return;
+        busy = true; undoBtn.disabled = true;
+        try {
+          const result = await api('/api/creator/undo-wipe', { method: 'POST', body: { batch: batch } });
+          const summary = result && result.summary ? Object.entries(result.summary).map(([k, n]) => k + ': ' + n).join(', ') : '';
+          toast(t('undo_done', { batch }) + (summary ? ' (' + summary + ')' : ''), 'ok');
+          rerender();
+        } catch (error) {
+          fail(error);
+        } finally {
+          busy = false; undoBtn.disabled = false;
+        }
+      });
+      undoRow.append(undoSelect, undoBtn);
+      card.append(undoRow);
+      loadBatches();
+    }
+    panel.append(card);
   }
 
   /* ------------------------------------------------------------ tab: QOTDs */
@@ -474,7 +564,7 @@
     if (paused) compose.append(el('div', { class: 'ro-banner warn', role: 'note', text: '⏸ ' + t('qotd_paused') }));
 
     const publishBtn = el('button', { class: 'button hero-primary', type: 'button', text: t('qotd_publish') });
-    const randomBtn = el('button', { class: 'button ghost', type: 'button', text: '✨ ' + t('qotd_random') });
+    const randomBtn = el('button', { class: 'button ghost', type: 'button', text: '✦ ' + t('qotd_random') });
     const randomNote = el('p', { class: 'hint', text: t('qotd_random_hint') });
     randomBtn.disabled = paused || busy;
     const counter = el('span', { class: 'counter', text: '0/1500' });
@@ -561,8 +651,15 @@
     function draw() {
       const actions = el('div', { class: 'btn-row' });
       if (q.url) actions.append(el('a', { class: 'button ghost', href: q.url, target: '_blank', rel: 'noopener noreferrer', text: t('qotd_open') + ' ↗' }));
-      if (q.editable) actions.append(el('button', { class: 'button ghost', type: 'button', text: '✏️ ' + t('qotd_edit'), onclick: drawEdit }));
-      actions.append(el('button', { class: 'button danger', type: 'button', text: '🗑 ' + t('qotd_delete'), onclick: drawDelete }));
+      if (q.editable) { const eb = el('button', { class: 'button ghost', type: 'button', onclick: drawEdit });
+        const ei = el('span', { class: 'qi qi-edit' }); ei.setAttribute('aria-hidden', 'true');
+        eb.append(ei, document.createTextNode(' ' + t('qotd_edit')));
+        actions.append(eb);
+      }
+      const db = el('button', { class: 'button danger', type: 'button', onclick: drawDelete });
+      const di = el('span', { class: 'qi qi-trash' }); di.setAttribute('aria-hidden', 'true');
+      db.append(di, document.createTextNode(' ' + t('qotd_delete')));
+      actions.append(db);
       card.replaceChildren(meta(), el('p', { class: 'item-text', text: q.question }), actions);
     }
 
@@ -907,7 +1004,7 @@
     if (guildId !== id) return; // the person moved on while loading
     current = detail.config || {
       allowed_role: null, mention_role: null, qotd_channel: null,
-      announcement_channel: null, bot_language: 'en', mention_everyone: false, mention_here: false, inactivity_leave: '3', maintenance: false, lock: false,
+      announcement_channel: null, weekly_summary_channel: null, bot_language: 'en', mention_everyone: false, mention_here: false, inactivity_leave: '3', weekly_summary: false, maintenance: false, lock: false,
     };
     renderGuild();
   }

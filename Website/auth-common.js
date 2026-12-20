@@ -56,6 +56,8 @@
       f_announcement_channel: 'Announcement channel', h_announcement_channel: 'Optional. Global Quello announcements will be posted here. Quello needs Embed Links permission.',
       f_inactivity: 'Leave the server after inactivity', h_inactivity: 'If no QOTD is posted for the chosen period, Quello announces the reason (community updates channel + DM to the server owner) and leaves. Choose Never to stay no matter what.',
       inactivity_opt_never: 'Never (stay on this server)', inactivity_opt_1: '1 month', inactivity_opt_3: '3 months', inactivity_opt_6: '6 months', inactivity_opt_12: '12 months',
+      f_weekly_summary: 'Weekly summary',
+      f_weekly_channel: 'Weekly summary channel', h_weekly_channel: 'Optional. The weekly recap is posted here; the QOTD channel is used otherwise. Quello needs standard post permissions.',
       f_everyone: 'Mention @everyone', f_here: 'Mention @here', h_mentions: 'Choose whether new QOTDs ping everyone or only active members.',
       f_language: 'Bot language', h_language: 'Language of the bot’s messages in this server.',
       lang_en: 'English', lang_ru: 'Русский', lang_de: 'Deutsch', lang_fr: 'Français', lang_it: 'Italiano', opt_none: '— None —', opt_missing: 'Not found',
@@ -90,7 +92,7 @@
       sug_dm_failed: 'The author could not be notified by DM.',
       logs_logs: 'Activity log', logs_audit: 'Audit log', logs_empty: 'Nothing recorded yet.', logs_more: 'Load more', logs_total: '{n} entries',
       act_failed: 'Action failed: {msg}',
-      search_ph: '🔍 Search servers…', search_none: 'No servers match “{q}”.'
+      search_ph: 'Search servers…', search_none: 'No servers match “{q}”.'
     },
     ru: {
       title_login: 'Quello — Вход', title_dashboard: 'Quello — Панель управления',
@@ -126,6 +128,8 @@
       f_announcement_channel: 'Канал объявлений', h_announcement_channel: 'Необязательно. Здесь будут публиковаться глобальные объявления Quello. Боту нужно право Embed Links.',
       f_inactivity: 'Покидать сервер при неактивности', h_inactivity: 'Если за выбранный период не было опубликовано ни одного QOTD, Quello объявит причину (канал новостей сообщества + ЛС владельцу сервера) и выйдет. Вариант «Никогда» отключает проверку.',
       inactivity_opt_never: 'Никогда (не покидать сервер)', inactivity_opt_1: '1 месяц', inactivity_opt_3: '3 месяца', inactivity_opt_6: '6 месяцев', inactivity_opt_12: '12 месяцев',
+      f_weekly_summary: 'Недельная сводка',
+      f_weekly_channel: 'Канал недельной сводки', h_weekly_channel: 'Необязательно. Недельный итог публикуется здесь; иначе используется QOTD-канал. Боту нужны стандартные права публикации.',
       f_everyone: 'Упоминать @everyone', f_here: 'Упоминать @here', h_mentions: 'Выберите, будут ли новые QOTD упоминать всех или только участников онлайн.',
       f_language: 'Язык бота', h_language: 'Язык сообщений бота на этом сервере.',
       lang_en: 'English', lang_ru: 'Русский', lang_de: 'Deutsch', lang_fr: 'Français', lang_it: 'Italiano', opt_none: '— Нет —', opt_missing: 'Не найдено',
@@ -160,7 +164,7 @@
       sug_dm_failed: 'Автору не удалось отправить уведомление в личные сообщения.',
       logs_logs: 'Журнал действий', logs_audit: 'Аудит', logs_empty: 'Пока ничего не записано.', logs_more: 'Показать ещё', logs_total: 'записей: {n}',
       act_failed: 'Не удалось выполнить действие: {msg}',
-      search_ph: '🔍 Поиск сервера…', search_none: 'Серверов по запросу «{q}» не найдено.'
+      search_ph: 'Поиск сервера…', search_none: 'Серверов по запросу «{q}» не найдено.'
     },
     de: {
       title_login: 'Quello — Anmelden', title_dashboard: 'Quello — Dashboard',
@@ -196,6 +200,8 @@
       f_announcement_channel: 'Ankündigungskanal', h_announcement_channel: 'Optional. Globale Quello-Ankündigungen werden hier veröffentlicht. Der Bot benötigt Embed Links.',
       f_inactivity: 'Server bei Inaktivität verlassen', h_inactivity: 'Wird für den gewählten Zeitraum kein QOTD veröffentlicht, kündigt Quello den Grund an (Community-Updates-Kanal + DM an den Serverinhaber) und verlässt den Server. „Nie“ deaktiviert die Prüfung.',
       inactivity_opt_never: 'Nie (auf diesem Server bleiben)', inactivity_opt_1: '1 Monat', inactivity_opt_3: '3 Monate', inactivity_opt_6: '6 Monate', inactivity_opt_12: '12 Monate',
+      f_weekly_summary: 'Wochenrückblick',
+      f_weekly_channel: 'Kanal des Wochenrückblicks', h_weekly_channel: 'Optional. Der Wochenrückblick wird hier veröffentlicht; andernfalls der QOTD-Kanal. Der Bot benötigt Standard-Postrechte.',
       f_everyone: '@everyone erwähnen', f_here: '@here erwähnen', h_mentions: 'Lege fest, ob neue QOTDs alle oder nur aktive Mitglieder erwähnen.',
       f_language: 'Bot-Sprache', h_language: 'Sprache der Bot-Nachrichten auf diesem Server.',
       lang_en: 'English', lang_ru: 'Русский', lang_de: 'Deutsch', lang_fr: 'Français', lang_it: 'Italiano', opt_none: '— Keine —', opt_missing: 'Nicht gefunden',
@@ -258,7 +264,7 @@
       logs_more: 'Mehr laden',
       logs_total: '{n} Einträge',
       act_failed: 'Aktion fehlgeschlagen: {msg}',
-      search_ph: '🔍 Server suchen…',
+      search_ph: 'Server suchen…',
       search_none: 'Keine Server gefunden für „{q}“.'
     },
     fr: {
@@ -295,6 +301,8 @@
       f_announcement_channel: 'Salon des annonces', h_announcement_channel: 'Facultatif. Les annonces globales de Quello y seront publiées. Le bot doit avoir la permission Embed Links.',
       f_inactivity: 'Quitter le serveur après inactivité', h_inactivity: 'Si aucun QOTD n’est publié pendant la période choisie, Quello annonce la raison (salon des mises à jour de communauté + MP au propriétaire) puis part. « Jamais » désactive la vérification.',
       inactivity_opt_never: 'Jamais (rester sur ce serveur)', inactivity_opt_1: '1 mois', inactivity_opt_3: '3 mois', inactivity_opt_6: '6 mois', inactivity_opt_12: '12 mois',
+      f_weekly_summary: 'Récap hebdo',
+      f_weekly_channel: 'Canal du récap hebdo', h_weekly_channel: 'Facultatif. Le récap hebdo est publié ici ; sinon le salon QOTD est utilisé. Le bot doit avoir les permissions de publication standard.',
       f_everyone: 'Mentionner @everyone', f_here: 'Mentionner @here', h_mentions: 'Choisissez si les nouveaux QOTD mentionnent tout le monde ou seulement les membres actifs.',
       f_language: 'Langue du bot', h_language: 'Langue des messages du bot sur ce serveur.',
       lang_en: 'English', lang_ru: 'Русский', lang_de: 'Deutsch', lang_fr: 'Français', lang_it: 'Italiano', opt_none: '— Aucun —', opt_missing: 'Introuvable',
@@ -357,7 +365,7 @@
       logs_more: 'Charger plus',
       logs_total: '{n} entrées',
       act_failed: 'Échec de l’action : {msg}',
-      search_ph: '🔍 Rechercher des serveurs…',
+      search_ph: 'Rechercher des serveurs…',
       search_none: 'Aucun serveur ne correspond à « {q} ».'
     },
     it: {
@@ -394,6 +402,8 @@
       f_announcement_channel: 'Canale annunci', h_announcement_channel: 'Facoltativo. Qui verranno pubblicati gli annunci globali di Quello. Il bot deve avere il permesso Embed Links.',
       f_inactivity: 'Lascia il server dopo inattività', h_inactivity: 'Se per il periodo scelto non viene pubblicato nessun QOTD, Quello annuncia il motivo (canale aggiornamenti della community + DM al proprietario) e esce. « Mai » disattiva il controllo.',
       inactivity_opt_never: 'Mai (resta su questo server)', inactivity_opt_1: '1 mese', inactivity_opt_3: '3 mesi', inactivity_opt_6: '6 mesi', inactivity_opt_12: '12 mesi',
+      f_weekly_summary: 'Riepilogo settimanale',
+      f_weekly_channel: 'Canale del riepilogo settimanale', h_weekly_channel: 'Facoltativo. Il riepilogo settimanale viene pubblicato qui; in alternativa viene usato il canale QOTD. Il bot deve avere i permessi di pubblicazione standard.',
       f_everyone: 'Menziona @everyone', f_here: 'Menziona @here', h_mentions: 'Scegli se i nuovi QOTD menzionano tutti o solo i membri attivi.',
       f_language: 'Lingua del bot', h_language: 'Lingua dei messaggi del bot in questo server.',
       lang_en: 'English', lang_ru: 'Русский', lang_de: 'Deutsch', lang_fr: 'Français', lang_it: 'Italiano', opt_none: '— Nessuno —', opt_missing: 'Non trovato',
@@ -456,7 +466,7 @@
       logs_more: 'Carica altro',
       logs_total: '{n} voci',
       act_failed: 'Azione non riuscita: {msg}',
-      search_ph: '🔍 Cerca server…',
+      search_ph: 'Cerca server…',
       search_none: 'Nessun server corrisponde a “{q}”.'
     }
   };
@@ -644,6 +654,106 @@
   });
 
   Object.assign(DICT.en, {
+    wipe_title: 'Danger zone',
+    wipe_note: 'Erases ALL Quello data about this server: every question, answer, answer text, suggestion, log, counter, the discovery listing and the portal. The /setup configuration (channel, roles, language) and the publish schedule stay. This cannot be undone.',
+    wipe_button: 'Wipe all server data',
+    wipe_confirm: 'WIPE ALL SERVER DATA? This permanently erases every question, answer, answer text, suggestion, log, counter, the discovery listing and the portal. /setup config and the schedule remain. This cannot be undone!',
+    wipe_done: 'Server data wiped. /setup config preserved.'
+  });
+  Object.assign(DICT.ru, {
+    wipe_title: 'Опасная зона',
+    wipe_note: 'Стирает ВСЕ данные Quello об этом сервере: все вопросы, ответы, тексты ответов, предложения, логи, счётчики, листинг Discovery и портал. Настройки /setup (канал, роли, язык) и расписание публикации остаются. Действие необратимо.',
+    wipe_button: 'Стереть все данные сервера',
+    wipe_confirm: 'СТЕРЕТЬ ВСЕ ДАННЫЕ СЕРВЕРА? Это навсегда удалит все вопросы, ответы, тексты ответов, предложения, логи, счётчики, листинг Discovery и портал. Настройки /setup и расписание останутся. Отменить это невозможно!',
+    wipe_done: 'Данные сервера стёрты. Настройки /setup сохранены.'
+  });
+  Object.assign(DICT.de, {
+    wipe_title: 'Gefahrenzone',
+    wipe_note: 'Löscht ALLE Quello-Daten dieses Servers: jede Frage, Antwort, Antworttext, Vorschlag, Log, Zähler, den Discovery-Eintrag und das Portal. Die /setup-Konfiguration (Kanal, Rollen, Sprache) und der Veröffentlichungsplan bleiben. Dies kann nicht rückgängig gemacht werden.',
+    wipe_button: 'Alle Serverdaten löschen',
+    wipe_confirm: 'ALLE SERVERDATEN LÖSCHEN? Dies löscht endgültig jede Frage, Antwort, Antworttext, Vorschlag, Log, Zähler, den Discovery-Eintrag und das Portal. /setup-Konfiguration und Plan bleiben. Nicht widerrufbar!',
+    wipe_done: 'Serverdaten gelöscht. /setup-Konfiguration blieb erhalten.'
+  });
+  Object.assign(DICT.fr, {
+    wipe_title: 'Zone de danger',
+    wipe_note: 'Efface TOUTES les données Quello de ce serveur : chaque question, réponse, texte de réponse, suggestion, journal, compteur, la fiche Discovery et le portail. La configuration /setup (salon, rôles, langue) et la planification restent. Action irréversible.',
+    wipe_button: 'Effacer toutes les données du serveur',
+    wipe_confirm: 'EFFACER TOUTES LES DONNÉES DU SERVEUR ? Cela effacera définitivement chaque question, réponse, texte de réponse, suggestion, journal, compteur, la fiche Discovery et le portail. La config /setup et la planification restent. Irréversible !',
+    wipe_done: 'Données du serveur effacées. Configuration /setup conservée.'
+  });
+  Object.assign(DICT.it, {
+    wipe_title: 'Zona di pericolo',
+    wipe_note: 'Cancella TUTTI i dati Quello di questo server: ogni domanda, risposta, testo della risposta, suggerimento, log, contatore, l\u2019inserimento Discovery e il portale. La configurazione /setup (canale, ruoli, lingua) e la programmazione restano. Azione irreversibile.',
+    wipe_button: 'Cancella tutti i dati del server',
+    wipe_confirm: 'CANCELLARE TUTTI I DATI DEL SERVER? Questo cancellerà per sempre ogni domanda, risposta, testo della risposta, suggerimento, log, contatore, l\u2019inserimento Discovery e il portale. La config /setup e la programmazione restano. Irreversibile!',
+    wipe_done: 'Dati del server cancellati. Configurazione /setup conservata.'
+  });
+  Object.assign(DICT.en, {
+    tw_banner: 'Technical work is in progress at the moment. Reason: {reason}',
+    tw_reason_none: 'improvements to the service',
+  });
+  Object.assign(DICT.en, {
+    undo_title: 'Restore wiped data',
+    undo_note: 'Wiped rows stay recoverable for 7 days. Pick a batch and restore it — data added after the wipe stays in place.',
+    undo_button: 'Restore batch',
+    undo_none: 'Nothing to restore — no wipe batches in the trash.',
+    undo_rows: 'rows',
+    undo_confirm: 'Restore wiped batch #{batch}? Rows are re-inserted; data created after the wipe is kept.',
+    undo_done: 'Batch #{batch} restored.',
+  });
+  Object.assign(DICT.ru, {
+    tw_banner: 'На данный момент ведутся технические работы. Причина: {reason}',
+    tw_reason_none: 'улучшение сервиса',
+  });
+  Object.assign(DICT.ru, {
+    undo_title: 'Восстановление стёртых данных',
+    undo_note: 'Стёртые строки хранятся для восстановления 7 дней. Выберите батч и восстановите — данные, добавленные после стирания, останутся.',
+    undo_button: 'Восстановить батч',
+    undo_none: 'Восстанавливать нечего — в корзине нет батчей.',
+    undo_rows: 'строк',
+    undo_confirm: 'Восстановить стёртый батч #{batch}? Строки будут вставлены обратно; данные, созданные после стирания, сохранятся.',
+    undo_done: 'Батч #{batch} восстановлен.',
+  });
+  Object.assign(DICT.de, {
+    tw_banner: 'Derzeit finden Wartungsarbeiten statt. Grund: {reason}',
+    tw_reason_none: 'Verbesserungen des Dienstes',
+  });
+  Object.assign(DICT.de, {
+    undo_title: 'Gelöschte Daten wiederherstellen',
+    undo_note: 'Gelöschte Zeilen bleiben 7 Tage wiederherstellbar. Batch auswählen und wiederherstellen — nach dem Löschen hinzugefügte Daten bleiben erhalten.',
+    undo_button: 'Batch wiederherstellen',
+    undo_none: 'Nichts wiederherstellen — kein Batch im Papierkorb.',
+    undo_rows: 'Zeilen',
+    undo_confirm: 'Batch #{batch} wiederherstellen? Zeilen werden erneut eingefügt; nach dem Löschen erstellte Daten bleiben.',
+    undo_done: 'Batch #{batch} wiederhergestellt.',
+  });
+  Object.assign(DICT.fr, {
+    tw_banner: 'Des travaux techniques sont en cours. Raison : {reason}',
+    tw_reason_none: 'améliorations du service',
+  });
+  Object.assign(DICT.fr, {
+    undo_title: 'Restaurer les données effacées',
+    undo_note: 'Les lignes effacées restent récupérables 7 jours. Choisissez un lot et restaurez-le — les données ajoutées après l\u2019effacement restent en place.',
+    undo_button: 'Restaurer le lot',
+    undo_none: 'Rien à restaurer — aucun lot dans la corbeille.',
+    undo_rows: 'lignes',
+    undo_confirm: 'Restaurer le lot #{batch} ? Les lignes seront réinsérées ; les données créées après l\u2019effacement sont conservées.',
+    undo_done: 'Lot #{batch} restauré.',
+  });
+  Object.assign(DICT.it, {
+    tw_banner: 'Al momento sono in corso lavori tecnici. Motivo: {reason}',
+    tw_reason_none: 'miglioramenti del servizio',
+  });
+  Object.assign(DICT.it, {
+    undo_title: 'Ripristina dati cancellati',
+    undo_note: 'Le righe cancellate restano recuperabili per 7 giorni. Scegli un batch e ripristinalo — i dati aggiunti dopo la cancellazione restano al loro posto.',
+    undo_button: 'Ripristina batch',
+    undo_none: 'Niente da ripristinare — nessun batch nel cestino.',
+    undo_rows: 'righe',
+    undo_confirm: 'Ripristinare il batch #{batch}? Le righe verranno reinserite; i dati creati dopo la cancellazione restano.',
+    undo_done: 'Batch #{batch} ripristinato.',
+  });
+  Object.assign(DICT.en, {
     stats_reset_counter: 'Reset QOTD counter',
     stats_reset_counter_confirm: 'Reset the shared QOTD counter for all languages on this server? QOTD history and published questions will remain unchanged.',
     stats_reset_counter_done: 'QOTD counter reset. History and published questions were preserved.',
@@ -786,7 +896,7 @@
     if (response.status === 401) {
       clearToken();
       location.replace('login.html');
-      throw new ApiFailure('unauthorized', t('err_session'), 401);
+      throw new ApiFailure('unauthorized', t('err_session I log di audit non vengono mai cancellati. Les journaux d’audit ne sont jamais effacés. Audit-Logs werden niemals gelöscht. Аудит-логи не стираются никогда. Audit logs are never erased.'), 401);
     }
     if (!response.ok) {
       if (data && data.error === 'technical_work') {

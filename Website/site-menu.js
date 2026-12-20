@@ -65,7 +65,7 @@
     return null;
   }
 
-  function esc(s) { var d = document.createElement('div'); d.textContent = String(s == null ? '' : s); return d.innerHTML; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   function build() {
     var header = first(HEADERS);
@@ -88,7 +88,9 @@
     // space-between layout (brand-group | actions) is unaffected.
     var wrap = document.createElement('div');
     wrap.className = 'site-menu-brand-wrap';
-    header.insertBefore(wrap, brand);
+    // brand may sit inside a nested header container (e.g. .about-nav-inner):
+    // insert relative to the brand's own parent, not the header element.
+    brand.parentNode.insertBefore(wrap, brand);
     wrap.appendChild(btn);
     wrap.appendChild(brand);
 
@@ -111,14 +113,14 @@
         '<div class="qsm-label">' + esc(t.nav) + '</div>' +
         '<a class="qsm-link" href="index.html#home"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span>' + esc(t.docs) + '</span></a>' +
         '<a class="qsm-link" href="' + (signedInNow ? 'dashboard.html' : 'login.html') + '"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span>' + esc(t.dash) + '</span></a>' +
-        '<a class="qsm-link" href="achievements.html"><span class="qsm-icon" aria-hidden="true">👤</span><span>' + esc(t.profile) + '</span></a>' +
+        '<a class="qsm-link" href="achievements.html"><span class="qsm-icon qi qi-user" aria-hidden="true"></span><span>' + esc(t.profile) + '</span></a>' +
         '<div class="side-divider"></div>' +
         '<div class="qsm-label">' + esc(t.quello) + '</div>' +
         '<a class="qsm-link" href="about.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.7a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg></span><span>' + esc(t.about) + '</span></a>' +
         '<a class="qsm-link" href="feedback.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span>' + esc(t.feedback) + '</span></a>' +
         '<a class="qsm-link" href="server-discovery.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span><span>' + esc(t.discovery) + '</span></a>' +
         '<a class="qsm-link" href="achievements.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><span>' + esc(t.ach) + '</span></a>' +
-        '<a class="qsm-link" href="https://t.me/RbxArty_YT" target="_blank" rel="noopener noreferrer"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-2.2 17.2a1.2 1.2 0 0 1-1.9.8L12 17.5l-3.4 3.3c-.7.7-1.9.3-2-.7L5.5 15 2.6 13c-1-.6-.8-2 .3-2.4L20 2.6c.9-.3 1.9.5 2 1.4Z"/><path d="m12 17.5 8-13.5"/></svg></span><span>' + esc(t.telegram) + '</span></a>' +
+        '<a class="qsm-link" href="https://t.me/+79871360335" target="_blank" rel="noopener noreferrer"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-2.2 17.2a1.2 1.2 0 0 1-1.9.8L12 17.5l-3.4 3.3c-.7.7-1.9.3-2-.7L5.5 15 2.6 13c-1-.6-.8-2 .3-2.4L20 2.6c.9-.3 1.9.5 2 1.4Z"/><path d="m12 17.5 8-13.5"/></svg></span><span>' + esc(t.telegram) + '</span></a>' +
         '<div class="side-divider"></div>' +
         '<div class="qsm-label">' + esc(t.legal) + '</div>' +
         '<a class="qsm-link" href="terms.html"><span class="qsm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><span>' + esc(t.terms) + '</span></a>' +

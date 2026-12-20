@@ -86,7 +86,7 @@ a.side-action:hover,.side-action:hover{background:var(--surface-3);color:var(--t
 .field label,.field .field-label{font-size:13px;font-weight:800;color:var(--text-2)}
 .field .hint{margin:0;color:var(--text-4);font-size:12px;line-height:1.45}
 .field.changed .field-label,.field.changed label{color:var(--accent-text)}
-.field.changed .field-label::after,.field.changed label::after{content:" ✏️"}
+.field.changed .field-label::after,.field.changed label::after{content:" ✎"}
 .select{width:100%;min-height:44px;padding:0 38px 0 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='m6 9 6 6 6-6' fill='none' stroke='%238e9297' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 11px center;background-size:16px}
 .select:hover{border-color:var(--line-hover)}
 .select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
@@ -209,3 +209,11 @@ a.side-action:hover,.side-action:hover{background:var(--surface-3);color:var(--t
 .server-card.server-add:hover .server-add-icon{transform:rotate(90deg);background:rgba(155,140,255,.1)}
 @media(max-width:560px){.add-server-btn{margin-left:0;width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.server-add-icon{transition:none}}
+.dash-danger-zone{border-color:color-mix(in srgb,#e0435c 45%,var(--line))}
+.dash-danger-zone h2{color:#ff8d9a}
+.dash-danger-zone .dash-note{margin:0;color:var(--text-3);font-size:13px;line-height:1.6}
+.dash-danger-zone .button.danger{justify-self:start}
+.tw-banner{display:flex;align-items:center;gap:14px;padding:16px 18px;border-color:color-mix(in srgb,#f5b942 55%,var(--line));background:color-mix(in srgb,#f5b942 9%,var(--surface))}
+.tw-banner-icon{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,#f5b942 16%,transparent);color:#f5b942;border:1px solid color-mix(in srgb,#f5b942 35%,transparent)}
+.tw-banner-icon .qi{width:20px;height:20px}
+.tw-banner-text{color:var(--text-2);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
