@@ -3,7 +3,7 @@
 window.QUELLO_LEGAL = {
   "dates": {
     "effective": "2026-09-13",
-    "updated": "2026-12-13"
+    "updated": "2026-12-21"
   },
   "ui": {
     "en": {
@@ -165,7 +165,8 @@ window.QUELLO_LEGAL = {
                 "p",
                 "Quello also offers server-specific QOTD categories, achievements, a public global leaderboard, public profiles, an opt-in Server Discovery directory and the signed-in Feedback Center."
               ],
-              ["p",
+              [
+                "p",
                 "Server owners can enable automatic removal for inactivity: if no QOTD is published for the configured period (1, 3, 6 or 12 months, or never), Quello announces the reason in the server's community updates channel — or notifies the server owner directly when that channel is not configured — and then leaves the server."
               ],
               [
@@ -372,6 +373,10 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "The limit applies to all members. The Bot Owner and the relevant Server Owner may bypass it. It is enforced against the server ID and the UTC date of the QOTD publication record."
+              ],
+              [
+                "p",
+                "Approving a suggestion as the Server Owner or the Bot Owner bypasses this limit."
               ]
             ]
           ],
@@ -397,17 +402,29 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "The Feedback Center lets signed-in users submit ideas, bug reports and other feedback and exchange replies with the Quello team. The team may update a feedback item’s status. Submitting feedback does not guarantee that a suggestion will be accepted or implemented, or that a response will arrive within a particular time."
+              ],
+              [
+                "p",
+                "A server owner can enable a weekly recap in the Dashboard: every Monday the Bot posts a short summary (QOTDs published, answers given, top responders of the week) to the server's configured channel. The recap is off by default and can be disabled at any time."
+              ],
+              [
+                "p",
+                "Streak reminders: if your answer streak is at risk (your last answer was two days ago), the Bot may send you one direct message per day inviting you to answer. Reminders are off between 00:00 and 12:00 UTC and can be turned off entirely in the profile privacy settings on the website."
+              ],
+              [
+                "p",
+                "Data erased by the wipe commands is kept in a recovery trash for 7 days. Only the Bot Owner can restore it (/undo_wipe); audit logs are never erased."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Unified profiles, portals and analytics",
             [
               "p",
               "Signing in to the website with Discord OAuth2 creates one unified Quello profile linked to your Discord User ID. What other people can see on it is governed entirely by your privacy settings, which are enforced on the server. A public Server Portal and a listing in the public server directory are enabled only by the server owner and can be disabled at any time; disabling them immediately stops public access to that data. Public analytics show aggregate numbers only. You remain responsible for the content you submit; archived answer texts are private by default and can be deleted on request."
             ]
-          ]]
+          ]
+        ]
       },
       "ru": {
         "cards": [
@@ -460,7 +477,8 @@ window.QUELLO_LEGAL = {
                 "p",
                 "Quello также предлагает категории QOTD для серверов, достижения, публичную глобальную таблицу лидеров, публичные профили, добровольный каталог Server Discovery и Центр обратной связи для вошедших пользователей."
               ],
-              ["p",
+              [
+                "p",
                 "Владельцы серверов могут включить автоматический выход при неактивности: если за выбранный период (1, 3, 6 или 12 месяцев, либо никогда) не был опубликован ни один QOTD, Quello объявит причину в канале новостей сообщества сервера — или сообщит владельцу сервера в ЛС, если канал не настроен — и покинет сервер."
               ],
               [
@@ -667,6 +685,10 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "Ограничение действует для всех участников. Bot Owner и владелец соответствующего сервера могут обходить дневной лимит. Проверка выполняется по ID Discord-сервера и UTC-дате записи о публикации QOTD."
+              ],
+              [
+                "p",
+                "Одобрение предложения владельцем сервера или владельцем бота обходит этот лимит."
               ]
             ]
           ],
@@ -692,17 +714,29 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "Центр обратной связи позволяет вошедшим пользователям отправлять идеи, сообщения об ошибках и другие отзывы, а также обмениваться ответами с командой Quello. Команда может менять статус обращения. Отправка отзыва не гарантирует, что предложение будет принято или реализовано, и не гарантирует ответ в определённый срок."
+              ],
+              [
+                "p",
+                "Владелец сервера может включить недельный итог в дэшборде: каждый понедельник бот публикует в настроенный канал сервера короткую сводку (опубликованные QOTD, ответы, топ-3 отвечавших за неделю). Итог по умолчанию выключен и отключается в любой момент."
+              ],
+              [
+                "p",
+                "Напоминания о серии: если ваша серия ответов под угрозой (последний ответ был позавчера), бот может прислать вам одно ЛС в день с приглашением ответить. Напоминания не отправляются с 00:00 до 12:00 UTC и полностью отключаются в настройках приватности профиля на сайте."
+              ],
+              [
+                "p",
+                "Данные, стертые командами wipe, хранятся в корзине восстановления 7 дней. Восстановить их может только владелец бота (/undo_wipe); аудит-логи не стираются никогда."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Единые профили, порталы и аналитика",
             [
               "p",
               "Вход на сайт через Discord OAuth2 создаёт единый профиль Quello, привязанный к вашему Discord User ID. То, что видят другие люди, полностью определяется вашими настройками приватности, которые применяются на сервере. Публичный портал сервера и листинг в публичном каталоге включаются только владельцем сервера и могут быть отключены в любой момент; отключение немедленно прекращает публичный доступ к этим данным. Публичная аналитика показывает только агрегированные числа. Вы по-прежнему отвечаете за отправляемый контент; тексты ответов в архиве приватны по умолчанию и могут быть удалены по запросу."
             ]
-          ]]
+          ]
+        ]
       },
       "de": {
         "cards": [
@@ -755,7 +789,8 @@ window.QUELLO_LEGAL = {
                 "p",
                 "Quello bietet außerdem serverspezifische QOTD-Kategorien, Erfolge, eine öffentliche globale Bestenliste, öffentliche Profile, ein optionales Server-Discovery-Verzeichnis und ein Feedback-Center für angemeldete Nutzer."
               ],
-              ["p",
+              [
+                "p",
                 "Serverinhaber können das automatische Verlassen bei Inaktivität aktivieren: Wird für den gewählten Zeitraum (1, 3, 6 oder 12 Monate, oder nie) kein QOTD veröffentlicht, kündigt Quello den Grund im Community-Updates-Kanal des Servers an — oder benachrichtigt den Serverinhaber direkt, wenn dieser Kanal nicht eingerichtet ist — und verlässt dann den Server."
               ],
               [
@@ -962,6 +997,10 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "Das Limit gilt ohne Ausnahme auch für Mitglieder mit Verwaltungsrechten und Serverinhaber. Geprüft werden die Discord-Server-ID und das UTC-Datum des QOTD-Veröffentlichungsdatensatzes."
+              ],
+              [
+                "p",
+                "Die Genehmigung eines Vorschlags als Servereigentümer oder Bot-Eigentümer umgeht dieses Limit."
               ]
             ]
           ],
@@ -987,17 +1026,29 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "Über das Feedback-Center können angemeldete Nutzer Ideen, Fehlerberichte und sonstiges Feedback einreichen und mit dem Quello-Team antworten. Das Team kann den Status eines Eintrags ändern. Das Einreichen von Feedback garantiert weder die Annahme oder Umsetzung eines Vorschlags noch eine Antwort innerhalb einer bestimmten Frist."
+              ],
+              [
+                "p",
+                "Ein Servereigentümer kann im Dashboard einen Wochenrückblick aktivieren: Jeden Montag veröffentlicht der Bot eine kurze Zusammenfassung (veröffentlichte QOTDs, gegebene Antworten, Top-Antwortende der Woche) im konfigurierten Kanal des Servers. Der Rückblick ist standardmäßig aus und kann jederzeit deaktiviert werden."
+              ],
+              [
+                "p",
+                "Serien-Erinnerungen: Wenn deine Antwortenserie gefährdet ist (deine letzte Antwort liegt zwei Tage zurück), kann dir der Bot eine Direktnachricht pro Tag senden, die zum Antworten einlädt. Erinnerungen werden zwischen 00:00 und 12:00 UTC nicht gesendet und lassen sich in den Privatsphäre-Einstellungen des Profils vollständig deaktivieren."
+              ],
+              [
+                "p",
+                "Durch die Wipe-Befehle gelöschte Daten bleiben 7 Tage im Wiederherstellungspapierkorb. Wiederherstellen kann sie nur der Bot-Eigentümer (/undo_wipe); Audit-Logs werden niemals gelöscht."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Einheitliche Profile, Portale und Analysen",
             [
               "p",
               "Die Anmeldung auf der Website mit Discord OAuth2 erstellt ein einheitliches Quello-Profil, das mit deiner Discord-Benutzer-ID verknüpft ist. Was andere davon sehen können, wird vollständig durch deine Datenschutzeinstellungen bestimmt, die serverseitig erzwungen werden. Ein öffentliches Server-Portal und ein Eintrag im öffentlichen Serververzeichnis werden nur vom Serverinhaber aktiviert und können jederzeit deaktiviert werden; eine Deaktivierung beendet den öffentlichen Zugriff auf diese Daten sofort. Öffentliche Analysen zeigen ausschließlich aggregierte Zahlen. Du bleibst für die von dir eingereichten Inhalte verantwortlich; archivierte Antworttexte sind standardmäßig privat und können auf Anfrage gelöscht werden."
             ]
-          ]]
+          ]
+        ]
       },
       "fr": {
         "cards": [
@@ -1050,7 +1101,8 @@ window.QUELLO_LEGAL = {
                 "p",
                 "Quello propose également des catégories QOTD par serveur, des succès, un classement mondial public, des profils publics, un annuaire Server Discovery facultatif et un centre de retours réservé aux utilisateurs connectés."
               ],
-              ["p",
+              [
+                "p",
                 "Les propriétaires de serveur peuvent activer le départ automatique en cas d'inactivité : si aucun QOTD n'est publié pendant la période configurée (1, 3, 6 ou 12 mois, ou jamais), Quello annonce la raison dans le salon des mises à jour de communauté du serveur — ou prévient directement le propriétaire du serveur si ce salon n'est pas configuré — puis quitte le serveur."
               ],
               [
@@ -1257,6 +1309,10 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "La limite s’applique à tous les membres et utilisateurs autorisés, sans exception pour les propriétaires. Elle est vérifiée à partir de l’identifiant du serveur Discord et de la date UTC de l’enregistrement de publication du QOTD."
+              ],
+              [
+                "p",
+                "Approuver une suggestion en tant que propriétaire du serveur ou du bot contourne cette limite."
               ]
             ]
           ],
@@ -1282,17 +1338,29 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "Le centre de retours permet aux utilisateurs connectés d’envoyer des idées, des rapports de bogues et d’autres commentaires, puis d’échanger des réponses avec l’équipe Quello. L’équipe peut modifier le statut d’un retour. L’envoi d’un commentaire ne garantit ni son acceptation ou sa mise en œuvre, ni une réponse dans un délai précis."
+              ],
+              [
+                "p",
+                "Le propriétaire d'un serveur peut activer un récapitulatif hebdomadaire dans le Dashboard : chaque lundi, le bot publie un court résumé (QOTD publiés, réponses données, top répondants de la semaine) dans le salon configuré du serveur. Le récapitulatif est désactivé par défaut et peut être coupé à tout moment."
+              ],
+              [
+                "p",
+                "Rappels de série : si ta série de réponses est menacée (ta dernière réponse date d'avant-avant-hier), le bot peut t'envoyer un message direct par jour pour t'inviter à répondre. Les rappels ne sont pas envoyés entre 00:00 et 12:00 UTC et peuvent être désactivés entièrement dans les paramètres de confidentialité du profil sur le site."
+              ],
+              [
+                "p",
+                "Les données effacées par les commandes wipe sont conservées dans une corbeille de récupération pendant 7 jours. Seul le propriétaire du bot peut les restaurer (/undo_wipe) ; les journaux d'audit ne sont jamais effacés."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Profils unifiés, portails et analytique",
             [
               "p",
               "La connexion au site via Discord OAuth2 crée un profil Quello unique lié à ton identifiant Discord. Ce que les autres peuvent voir dépend entièrement de tes réglages de confidentialité, appliqués côté serveur. Un portail public de serveur et unlistage dans l’annuaire public sont activés uniquement par le propriétaire du serveur et peuvent être désactivés à tout moment ; la désactivation arrête immédiatement l’accès public à ces données. L’analytique publique montre uniquement des chiffres agrégés. Tu restes responsable du contenu que tu soumets ; les textes de réponses archivés sont privés par défaut et peuvent être supprimés sur demande."
             ]
-          ]]
+          ]
+        ]
       },
       "it": {
         "cards": [
@@ -1345,7 +1413,8 @@ window.QUELLO_LEGAL = {
                 "p",
                 "Quello offre inoltre categorie QOTD per server, traguardi, una classifica globale pubblica, profili pubblici, una directory Server Discovery facoltativa e un Centro feedback per gli utenti autenticati."
               ],
-              ["p",
+              [
+                "p",
                 "I proprietari del server possono attivare l'uscita automatica per inattività: se per il periodo configurato (1, 3, 6 o 12 mesi, oppure mai) non viene pubblicato nessun QOTD, Quello annuncia il motivo nel canale aggiornamenti della community del server — oppure avvisa direttamente il proprietario del server se il canale non è configurato — e poi lascia il server."
               ],
               [
@@ -1552,6 +1621,10 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "Il limite si applica a tutti i membri e agli utenti autorizzati, senza eccezioni per i proprietari. Il controllo usa l’ID del server Discord e la data UTC del record di pubblicazione del QOTD."
+              ],
+              [
+                "p",
+                "Approvare un suggerimento in qualità di proprietario del server o del bot aggira questo limite."
               ]
             ]
           ],
@@ -1577,17 +1650,29 @@ window.QUELLO_LEGAL = {
               [
                 "p",
                 "Il Centro feedback consente agli utenti autenticati di inviare idee, segnalazioni di bug e altri feedback e di scambiare risposte con il team Quello. Il team può aggiornare lo stato di una segnalazione. L’invio di feedback non garantisce che una proposta venga accettata o realizzata, né che si riceva una risposta entro un periodo specifico."
+              ],
+              [
+                "p",
+                "Il proprietario del server può attivare un riepilogo settimanale nella Dashboard: ogni lunedì il bot pubblica un breve riepilogo (QOTD pubblicati, risposte date, top rispondenti della settimana) nel canale configurato del server. Il riepilogo è disattivo per impostazione predefinita e può essere disattivato in qualsiasi momento."
+              ],
+              [
+                "p",
+                "Promemoria serie: se la tua serie di risposte è a rischio (l'ultima risposta risale a due giorni fa), il bot può inviarti un messaggio diretto al giorno per invitarti a rispondere. I promemoria non vengono inviati tra le 00:00 e le 12:00 UTC e possono essere disattivati del tutto nelle impostazioni di privacy del profilo sul sito."
+              ],
+              [
+                "p",
+                "I dati cancellati dai comandi wipe vengono conservati in un cestino di recupero per 7 giorni. Ripristinarli può solo il proprietario del bot (/undo_wipe); i log di audit non vengono mai cancellati."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Profili unificati, portali e analisi",
             [
               "p",
               "L’accesso al sito con Discord OAuth2 crea un profilo Quello unico collegato al tuo ID Discord. Ciò che gli altri possono vedere è determinato interamente dalle tue impostazioni di privacy, applicate sul server. Un portale pubblico del server e un inserimento nel catalogo pubblico sono attivati solo dal proprietario del server e possono essere disattivati in qualsiasi momento; la disattivazione interrompe immediatamente l’accesso pubblico a tali dati. Le analisi pubbliche mostrano solo numeri aggregati. Sei comunque responsabile dei contenuti che invii; i testi delle risposte archiviate sono privati per impostazione predefinita e possono essere eliminati su richiesta."
             ]
-          ]]
+          ]
+        ]
       }
     },
     "privacy": {
@@ -1689,6 +1774,22 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "h3",
+                "Streak reminders"
+              ],
+              [
+                "p",
+                "Quello can remind a member by direct message when their answer streak is at risk — that is, their last answer was two days ago and skipping today would reset it. At most one reminder is sent per day, between 12:00 and 23:59 UTC. Reminders use only the answer facts already stored (author and time) plus the date of the last reminder sent. You can turn reminders off in the profile privacy settings on the website."
+              ],
+              [
+                "h3",
+                "Weekly recap"
+              ],
+              [
+                "p",
+                "A server owner can enable a weekly recap in the Dashboard. Every Monday the Bot posts a short summary to the server's configured channel (or its QOTD channel): how many QOTDs were published and answered in the last seven days and the top three responders. Quello stores only the ISO week of the last recap per server so a recap is never posted twice. The recap is off by default."
+              ],
+              [
+                "h3",
                 "Public Global Leaderboard"
               ],
               [
@@ -1776,7 +1877,8 @@ window.QUELLO_LEGAL = {
                 [
                   "Automatic database backups are rotated, and only the most recent seven daily backups are kept.",
                   "Interaction IDs used to prevent duplicate actions are removed after about 30 days.",
-                  "Deleting a QOTD with /delete removes its record and its recorded answers from the active database."
+                  "Deleting a QOTD with /delete removes its record and its recorded answers from the active database.",
+                  "Rows erased by the wipe commands are kept in a recovery trash for 7 days, after which they are removed permanently. During that window the Bot Owner can restore a batch (/undo_wipe). Audit logs are never erased."
                 ]
               ],
               [
@@ -1982,19 +2084,23 @@ window.QUELLO_LEGAL = {
                 "When you submit feedback while signed in, Quello stores your Discord User ID and display name, the feedback category, title, description, status and creation/update times. Replies are stored with the author’s User ID and display name, whether the author is a Quello team member, the reply text and its time. You can view your own feedback items; authorized Quello team members can view feedback across users, reply and update its status. Do not include passwords or other sensitive information in feedback."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Profiles, portals and analytics",
             [
               "p",
-              "If you sign in to the website with Discord OAuth2, Quello creates one unified profile linked to your Discord User ID. Your profile page can show your Discord identity, avatar and banner, statistics, achievements, activity and a personal answer archive. Each part is governed by its own privacy setting, all of them are enforced on the server, and changing a setting immediately removes the corresponding data from public caches. You can also opt out of public leaderboards entirely."
+              "If you sign in to the website with Discord OAuth2, Quello creates one unified profile linked to your Discord User ID. Your profile page can show your Discord identity, avatar and banner, statistics, achievements, activity and a personal answer archive. Each part is governed by its own privacy setting, all of them are enforced on the server, and changing a setting immediately removes the corresponding data from public caches. You can also opt out of public leaderboards entirely.",
+              [
+                "p",
+                "Signing in to the website with Discord OAuth2 creates one unified Quello profile linked to your Discord User ID. What other people can see on it is governed entirely by your privacy settings, which are enforced on the server. A public Server Portal (off by default) can show the server's description, statistics, a member leaderboard that respects every member's privacy settings, the archive of published questions and a Discord invite. Public analytics pages — the global overview and, while a server's portal is enabled, that server's own analytics page — show aggregate numbers only and never expose individual users or private content."
+              ]
             ],
             [
               "p",
               "Server owners can enable a public Server Portal (off by default) that shows the server’s description, statistics, a member leaderboard that respects every member’s privacy settings, the archive of published questions (question text, date, category and answer counts — not answer contents) and a Discord invite. The public server directory lists only servers with an enabled portal. Public analytics pages show aggregate numbers only and never expose individual users or private content."
             ]
-          ]]
+          ]
+        ]
       },
       "ru": {
         "cards": [
@@ -2094,6 +2200,22 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "h3",
+                "Напоминания о серии"
+              ],
+              [
+                "p",
+                "Quello может напомнить участнику в ЛС, когда его серия ответов под угрозой — то есть последний ответ был позавчера, и пропуск сегодня обнулит её. Отправляется не более одного напоминания в день, с 12:00 до 23:59 UTC. Используются только уже хранимые факты об ответах (автор и время) и дата последнего напоминания. Напоминания отключаются в настройках приватности профиля на сайте."
+              ],
+              [
+                "h3",
+                "Недельный итог"
+              ],
+              [
+                "p",
+                "Владелец сервера может включить недельный итог в дэшборде. Каждый понедельник бот публикует в настроенный канал сервера (или его QOTD-канал) короткую сводку: сколько QOTD опубликовано и сколько ответов дано за последние семь дней, а также топ-3 отвечавших. Quello хранит только номер ISO-недели последнего итога по каждому серверу, чтобы итог не вышел дважды. По умолчанию итог выключен."
+              ],
+              [
+                "h3",
                 "Публичная глобальная таблица лидеров"
               ],
               [
@@ -2181,7 +2303,8 @@ window.QUELLO_LEGAL = {
                 [
                   "Автоматические резервные копии базы ротируются: хранятся только семь последних ежедневных копий.",
                   "ID взаимодействий, предотвращающие повторные действия, удаляются примерно через 30 дней.",
-                  "Удаление QOTD командой /delete убирает его запись и записанные ответы из активной базы данных."
+                  "Удаление QOTD командой /delete убирает его запись и записанные ответы из активной базы данных.",
+                  "Стертые командами wipe строки хранятся в корзине восстановления 7 дней, после чего удаляются безвозвратно. В течение этого окна владелец бота может восстановить батч (/undo_wipe). Аудит-логи не стираются никогда."
                 ]
               ],
               [
@@ -2387,19 +2510,23 @@ window.QUELLO_LEGAL = {
                 "При отправке обратной связи после входа через Discord Quello сохраняет ваш Discord User ID и отображаемое имя, категорию, заголовок, описание, статус и время создания/изменения обращения. Ответы сохраняются вместе с User ID и именем автора, отметкой о принадлежности к команде Quello, текстом ответа и временем. Вы можете просматривать собственные обращения; уполномоченные участники команды Quello могут просматривать обращения всех пользователей, отвечать и менять их статус. Не указывайте в обращениях пароли и другие чувствительные сведения."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Профили, порталы и аналитика",
             [
               "p",
-              "Если вы входите на сайт через Discord OAuth2, Quello создаёт единый профиль, привязанный к вашему Discord User ID. Страница профиля может показывать вашу личность Discord, аватар и баннер, статистику, достижения, активность и личный архив ответов. Каждая часть управляется собственной настройкой приватности; все настройки применяются на сервере, а их изменение немедленно убирает соответствующие данные из публичных кэшей. Вы также можете полностью исключить себя из публичных лидербордов."
+              "Если вы входите на сайт через Discord OAuth2, Quello создаёт единый профиль, привязанный к вашему Discord User ID. Страница профиля может показывать вашу личность Discord, аватар и баннер, статистику, достижения, активность и личный архив ответов. Каждая часть управляется собственной настройкой приватности; все настройки применяются на сервере, а их изменение немедленно убирает соответствующие данные из публичных кэшей. Вы также можете полностью исключить себя из публичных лидербордов.",
+              [
+                "p",
+                "Вход на сайт через Discord OAuth2 создаёт единый профиль Quello, привязанный к вашему Discord User ID. То, что видят другие, полностью определяется настройками приватности, которые соблюдаются на сервере. Публичный портал сервера (по умолчанию выключен) может показывать описание сервера, статистику, лидерборд участников с учётом приватности каждого, архив опубликованных вопросов и приглашение в Discord. Страницы публичной аналитики — глобальный обзор и, пока у сервера включён портал, его собственная страница аналитики — показывают только агрегированные числа и никогда не раскрывают отдельных пользователей или приватный контент."
+              ]
             ],
             [
               "p",
               "Владельцы серверов могут включить публичный портал сервера (по умолчанию выключен): описание сервера, статистику, лидерборд участников (с учётом настроек приватности каждого), архив опубликованных вопросов (текст вопроса, дата, категория и число ответов — но не содержимое ответов) и приглашение в Discord. Публичный каталог показывает только серверы с включённым порталом. Страницы публичной аналитики показывают только агрегированные числа и никогда не раскрывают отдельных пользователей или приватный контент."
             ]
-          ]]
+          ]
+        ]
       },
       "de": {
         "cards": [
@@ -2499,6 +2626,22 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "h3",
+                "Serien-Erinnerungen"
+              ],
+              [
+                "p",
+                "Quello kann einem Mitglied per Direktnachricht erinnern, wenn seine Antwortenserie gefährdet ist — die letzte Antwort liegt zwei Tage zurück und ein Ausfall heute würde sie zurücksetzen. Es wird höchstens eine Erinnerung pro Tag zwischen 12:00 und 23:59 UTC gesendet. Verwendet werden nur die bereits gespeicherten Antwortfakten (Autor und Zeitpunkt) sowie das Datum der letzten Erinnerung. Erinnerungen lassen sich in den Privatsphäre-Einstellungen des Profils auf der Website deaktivieren."
+              ],
+              [
+                "h3",
+                "Wochenrückblick"
+              ],
+              [
+                "p",
+                "Ein Servereigentümer kann einen Wochenrückblick im Dashboard aktivieren. Jeden Montag veröffentlicht der Bot eine kurze Zusammenfassung im konfigurierten Kanal des Servers (oder dessen QOTD-Kanal): wie viele QOTDs in den letzten sieben Tagen veröffentlicht und beantwortet wurden sowie die Top-3-Antwortenden. Quello speichert nur die ISO-Woche des letzten Rückblicks pro Server, damit kein Rückblick doppelt erscheint. Der Rückblick ist standardmäßig deaktiviert."
+              ],
+              [
+                "h3",
                 "Öffentliche globale Bestenliste"
               ],
               [
@@ -2586,7 +2729,8 @@ window.QUELLO_LEGAL = {
                 [
                   "Automatische Datenbanksicherungen werden rotiert; es werden nur die letzten sieben täglichen Sicherungen aufbewahrt.",
                   "Interaktions-IDs zur Vermeidung doppelter Aktionen werden nach etwa 30 Tagen entfernt.",
-                  "Das Löschen eines QOTD mit /delete entfernt dessen Datensatz und die erfassten Antworten aus der aktiven Datenbank."
+                  "Das Löschen eines QOTD mit /delete entfernt dessen Datensatz und die erfassten Antworten aus der aktiven Datenbank.",
+                  "Durch die Wipe-Befehle gelöschte Zeilen bleiben 7 Tage im Wiederherstellungspapierkorb und werden danach endgültig entfernt. In diesem Zeitraum kann der Bot-Eigentümer einen Batch wiederherstellen (/undo_wipe). Audit-Logs werden niemals gelöscht."
                 ]
               ],
               [
@@ -2792,19 +2936,23 @@ window.QUELLO_LEGAL = {
                 "Wenn du angemeldet Feedback sendest, speichert Quello deine Discord-User-ID und deinen Anzeigenamen, Kategorie, Titel, Beschreibung, Status sowie Erstellungs- und Änderungszeitpunkte. Antworten werden mit der User-ID und dem Namen des Autors, einer Kennzeichnung als Quello-Teammitglied, dem Antworttext und dem Zeitpunkt gespeichert. Du kannst deine eigenen Einträge ansehen; autorisierte Quello-Teammitglieder können alle Einträge einsehen, antworten und ihren Status ändern. Gib in Feedback keine Passwörter oder anderen sensiblen Informationen an."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Profile, Portale und Analysen",
             [
               "p",
-              "Wenn du dich mit Discord OAuth2 auf der Website anmeldest, erstellt Quello ein einheitliches Profil, das mit deiner Discord-Benutzer-ID verknüpft ist. Die Profilseite kann deine Discord-Identität, Avatar und Banner, Statistiken, Erfolge, Aktivität und ein persönliches Antwortarchiv zeigen. Jeder Teil hat eine eigene Datenschutzeinstellung; alle werden serverseitig erzwungen, und jede Änderung entfernt die entsprechenden Daten sofort aus öffentlichen Caches. Du kannst dich auch vollständig aus öffentlichen Bestenlisten ausschließen."
+              "Wenn du dich mit Discord OAuth2 auf der Website anmeldest, erstellt Quello ein einheitliches Profil, das mit deiner Discord-Benutzer-ID verknüpft ist. Die Profilseite kann deine Discord-Identität, Avatar und Banner, Statistiken, Erfolge, Aktivität und ein persönliches Antwortarchiv zeigen. Jeder Teil hat eine eigene Datenschutzeinstellung; alle werden serverseitig erzwungen, und jede Änderung entfernt die entsprechenden Daten sofort aus öffentlichen Caches. Du kannst dich auch vollständig aus öffentlichen Bestenlisten ausschließen.",
+              [
+                "p",
+                "Die Anmeldung auf der Website mit Discord OAuth2 erstellt ein einheitliches Quello-Profil, das mit deiner Discord-Benutzer-ID verknüpft ist. Was andere darauf sehen, wird vollständig von deinen Privatsphäre-Einstellungen bestimmt, die auf dem Server durchgesetzt werden. Ein öffentliches Server-Portal (standardmäßig aus) kann Beschreibung, Statistiken, eine Mitglieder-Bestenliste mit Respektierung der Privatsphäre-Einstellungen, das Archiv veröffentlichter Fragen und eine Discord-Einladung zeigen. Öffentliche Analytikseiten — die globale Übersicht und, solange das Portal eines Servers aktiviert ist, dessen eigene Analytikseite — zeigen nur aggregierte Zahlen und geben niemals einzelne Nutzer oder private Inhalte preis."
+              ]
             ],
             [
               "p",
               "Serverinhaber können ein öffentliches Server-Portal aktivieren (standardmäßig aus): Serverbeschreibung, Statistiken, eine Mitglieder-Bestenliste (unter Beachtung der Privatsphäre-Einstellungen jedes Mitglieds), das Archiv veröffentlichter Fragen (Frage, Datum, Kategorie und Antwortanzahl — aber keine Antwortinhalte) und eine Discord-Einladung. Das öffentliche Serververzeichnis listet nur Server mit aktiviertem Portal. Öffentliche Analyseseiten zeigen ausschließlich aggregierte Zahlen und niemals einzelne Nutzer oder private Inhalte."
             ]
-          ]]
+          ]
+        ]
       },
       "fr": {
         "cards": [
@@ -2904,6 +3052,22 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "h3",
+                "Rappels de série"
+              ],
+              [
+                "p",
+                "Quello peut rappeler un membre par message direct lorsque sa série de réponses est menacée — c'est-à-dire lorsque sa dernière réponse date d'avant-avant-hier et que passer aujourd'hui la réinitialiserait. Au maximum un rappel par jour, entre 12:00 et 23:59 UTC. Seuls les faits de réponse déjà stockés (auteur et horodatage) et la date du dernier rappel sont utilisés. Les rappels se désactivent dans les paramètres de confidentialité du profil sur le site."
+              ],
+              [
+                "h3",
+                "Récap hebdomadaire"
+              ],
+              [
+                "p",
+                "Le propriétaire d'un serveur peut activer un récapitulatif hebdomadaire dans le Dashboard. Chaque lundi, le bot publie un court résumé dans le salon configuré du serveur (ou son salon QOTD) : le nombre de QOTD publiés et de réponses des sept derniers jours ainsi que le top 3 des répondants. Quello ne stocke que la semaine ISO du dernier récapitulatif par serveur afin qu'il ne soit jamais publié deux fois. Le récapitulatif est désactivé par défaut."
+              ],
+              [
+                "h3",
                 "Classement mondial public"
               ],
               [
@@ -2991,7 +3155,8 @@ window.QUELLO_LEGAL = {
                 [
                   "Les sauvegardes automatiques de la base sont tournantes : seules les sept dernières sauvegardes quotidiennes sont conservées.",
                   "Les ID d’interaction servant à éviter les actions en double sont supprimés au bout d’environ 30 jours.",
-                  "La suppression d’un QOTD avec /delete retire son enregistrement et ses réponses enregistrées de la base de données active."
+                  "La suppression d’un QOTD avec /delete retire son enregistrement et ses réponses enregistrées de la base de données active.",
+                  "Les lignes effacées par les commandes wipe sont conservées dans une corbeille de récupération pendant 7 jours, puis supprimées définitivement. Pendant cette période, le propriétaire du bot peut restaurer un lot (/undo_wipe). Les journaux d'audit ne sont jamais effacés."
                 ]
               ],
               [
@@ -3197,19 +3362,23 @@ window.QUELLO_LEGAL = {
                 "Lorsque vous envoyez un retour après connexion, Quello conserve votre identifiant Discord et votre nom d’affichage, la catégorie, le titre, la description, le statut et les dates de création et de mise à jour. Les réponses sont enregistrées avec l’identifiant et le nom de leur auteur, une indication précisant s’il fait partie de l’équipe Quello, le texte de la réponse et sa date. Vous pouvez consulter vos propres retours ; les membres autorisés de l’équipe Quello peuvent consulter tous les retours, répondre et modifier leur statut. N’incluez pas de mots de passe ni d’autres informations sensibles dans vos retours."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Profils, portails et analytique",
             [
               "p",
-              "Si tu te connectes au site via Discord OAuth2, Quello crée un profil unique lié à ton identifiant Discord. La page de profil peut afficher ton identité Discord, ton avatar et ta bannière, tes statistiques, tes succès, ton activité et une archive personnelle de tes réponses. Chaque partie possède son propre réglage de confidentialité, tous appliqués côté serveur, et toute modification retire immédiatement les données correspondantes des caches publics. Tu peux aussi te retirer entièrement des classements publics."
+              "Si tu te connectes au site via Discord OAuth2, Quello crée un profil unique lié à ton identifiant Discord. La page de profil peut afficher ton identité Discord, ton avatar et ta bannière, tes statistiques, tes succès, ton activité et une archive personnelle de tes réponses. Chaque partie possède son propre réglage de confidentialité, tous appliqués côté serveur, et toute modification retire immédiatement les données correspondantes des caches publics. Tu peux aussi te retirer entièrement des classements publics.",
+              [
+                "p",
+                "La connexion au site via Discord OAuth2 crée un profil Quello unifié lié à ton identifiant Discord. Ce que les autres peuvent y voir est entièrement régi par tes paramètres de confidentialité, appliqués côté serveur. Un portail de serveur public (désactivé par défaut) peut afficher la description du serveur, ses statistiques, un classement des membres respectant la confidentialité de chacun, l'archive des questions publiées et une invitation Discord. Les pages d'analytique publiques — la vue globale et, tant que le portail d'un serveur est activé, la page d'analytique de ce serveur — ne montrent que des chiffres agrégés et n'exposent jamais d'utilisateurs individuels ni de contenu privé."
+              ]
             ],
             [
               "p",
               "Les propriétaires de serveurs peuvent activer un portail public (désactivé par défaut) : description du serveur, statistiques, un classement des membres (respectant les réglages de chacun), l’archive des questions publiées (texte de la question, date, catégorie et nombre de réponses — pas leur contenu) et une invitation Discord. L’annuaire public ne liste que les serveurs dont le portail est activé. Les pages d’analytique publiques montrent uniquement des chiffres agrégés, jamais d’utilisateurs individuels ni de contenu privé."
             ]
-          ]]
+          ]
+        ]
       },
       "it": {
         "cards": [
@@ -3309,6 +3478,22 @@ window.QUELLO_LEGAL = {
               ],
               [
                 "h3",
+                "Promemoria serie"
+              ],
+              [
+                "p",
+                "Quello può ricordare a un membro tramite messaggio diretto quando la sua serie di risposte è a rischio — cioè quando l'ultima risposta risale a due giorni fa e saltare oggi la azzererebbe. Al massimo un promemoria al giorno, tra le 12:00 e le 23:59 UTC. Vengono usati solo i fatti di risposta già memorizzati (autore e ora) e la data dell'ultimo promemoria inviato. I promemoria si disattivano nelle impostazioni di privacy del profilo sul sito."
+              ],
+              [
+                "h3",
+                "Riepilogo settimanale"
+              ],
+              [
+                "p",
+                "Il proprietario del server può attivare un riepilogo settimanale nella Dashboard. Ogni lunedì il bot pubblica un breve riepilogo nel canale configurato del server (o nel suo canale QOTD): quanti QOTD sono stati pubblicati e quante risposte sono state date negli ultimi sette giorni, oltre ai primi tre rispondenti. Quello memorizza solo la settimana ISO dell'ultimo riepilogo per server, così che non venga mai pubblicato due volte. Il riepilogo è disattivato per impostazione predefinita."
+              ],
+              [
+                "h3",
                 "Classifica globale pubblica"
               ],
               [
@@ -3396,7 +3581,8 @@ window.QUELLO_LEGAL = {
                 [
                   "I backup automatici del database sono a rotazione: vengono conservati solo gli ultimi sette backup giornalieri.",
                   "Gli ID delle interazioni usati per evitare azioni duplicate vengono rimossi dopo circa 30 giorni.",
-                  "L’eliminazione di un QOTD con /delete rimuove il suo record e le risposte registrate dal database attivo."
+                  "L’eliminazione di un QOTD con /delete rimuove il suo record e le risposte registrate dal database attivo.",
+                  "Le righe cancellate dai comandi wipe vengono conservate in un cestino di recupero per 7 giorni, dopodiché vengono rimosse definitivamente. In tale finestra il proprietario del bot può ripristinare un batch (/undo_wipe). I log di audit non vengono mai cancellati."
                 ]
               ],
               [
@@ -3602,19 +3788,23 @@ window.QUELLO_LEGAL = {
                 "Quando invii un feedback dopo aver effettuato l’accesso, Quello salva il tuo Discord User ID e nome visualizzato, categoria, titolo, descrizione, stato e orari di creazione/aggiornamento. Le risposte vengono salvate con User ID e nome dell’autore, indicazione se appartiene al team Quello, testo della risposta e orario. Puoi vedere i tuoi feedback; i membri autorizzati del team Quello possono vedere tutti i feedback, rispondere e aggiornarne lo stato. Non inserire password o altre informazioni sensibili nei feedback."
               ]
             ]
-          ]
-        ,
+          ],
           [
             "Profili, portali e analisi",
             [
               "p",
-              "Se accedi al sito con Discord OAuth2, Quello crea un profilo unico collegato al tuo ID Discord. La pagina del profilo può mostrare la tua identità Discord, avatar e banner, statistiche, traguardi, attività e un archivio personale delle risposte. Ogni parte ha la propria impostazione di privacy, tutte applicate sul server, e ogni modifica rimuove immediatamente i dati corrispondenti dalle cache pubbliche. Puoi anche escluderti del tutto dalle classifiche pubbliche."
+              "Se accedi al sito con Discord OAuth2, Quello crea un profilo unico collegato al tuo ID Discord. La pagina del profilo può mostrare la tua identità Discord, avatar e banner, statistiche, traguardi, attività e un archivio personale delle risposte. Ogni parte ha la propria impostazione di privacy, tutte applicate sul server, e ogni modifica rimuove immediatamente i dati corrispondenti dalle cache pubbliche. Puoi anche escluderti del tutto dalle classifiche pubbliche.",
+              [
+                "p",
+                "L'accesso al sito con Discord OAuth2 crea un profilo Quello unificato collegato al tuo ID Discord. Ciò che gli altri possono vedere è interamente regolato dalle tue impostazioni di privacy, applicate sul server. Un portale server pubblico (disattivato per impostazione predefinita) può mostrare descrizione, statistiche, una classifica dei membri che rispetta la privacy di ciascuno, l'archivio delle domande pubblicate e un invito Discord. Le pagine di analisi pubbliche — la panoramica globale e, finché il portale di un server è attivo, la sua pagina di analisi — mostrano solo numeri aggregati e non espongono mai singoli utenti o contenuti privati."
+              ]
             ],
             [
               "p",
               "I proprietari dei server possono attivare un portale pubblico del server (disattivato per impostazione predefinita): descrizione, statistiche, una classifica dei membri (che rispetta le impostazioni di privacy di ciascuno), l’archivio delle domande pubblicate (testo, data, categoria e numero di risposte — non il loro contenuto) e un invito Discord. Il catalogo pubblico elenca solo i server con il portale attivo. Le pagine di analisi pubbliche mostrano solo dati aggregati, mai singoli utenti o contenuti privati."
             ]
-          ]]
+          ]
+        ]
       }
     }
   }

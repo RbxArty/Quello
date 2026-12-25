@@ -384,6 +384,29 @@
     return card;
   }
 
+  /* ------------------------------------------------------- server boost bar */
+  function boostBar(guild) {
+    // Discord-style boost progress pill: filled portion = boosts toward the
+    // next tier (7 / 14 / 35), full pill at Tier 3.
+    if (!guild || guild.premium_boosts == null) return null;
+    const boosts = Number(guild.premium_boosts) || 0;
+    const tier = Number(guild.premium_tier) || 0;
+    const goals = [7, 14, 35];
+    const goal = tier < goals.length ? goals[tier] : null;
+    const pct = goal == null ? 100 : Math.max(6, Math.min(100, Math.round(boosts / goal * 100)));
+    const wrap = el('section', { class: 'dash-card wide boost-bar', role: 'status' });
+    const fill = el('span', { class: 'boost-fill' });
+    const bar = el('span', { class: 'boost-fill-bar' });
+    bar.style.width = pct + '%';
+    fill.append(bar);
+    const label = el('span', { class: 'boost-label', text: goal == null ? t('boosts_max') : t('boosts_needed') });
+    const count = el('span', { class: 'boost-count', text: goal == null ? t('boosts_total', { n: boosts.toLocaleString() }) : t('boosts_progress', { n: boosts.toLocaleString(), goal: String(goal) }) });
+    const chevron = el('span', { class: 'boost-chevron', 'aria-hidden': 'true' });
+    chevron.textContent = '›';
+    wrap.append(label, fill, count, chevron);
+    return wrap;
+  }
+
   /* ------------------------------------------------------------ the open server */
   function renderGuild() {
     rerender = renderGuild;
@@ -435,8 +458,11 @@
           )
         ),
         badges),
-      technicalWorkBanner(),
       bar, panel);
+    const boostPill = boostBar(guild);
+    if (boostPill) app.insertBefore(boostPill, bar);
+    const twBanner = technicalWorkBanner();
+    if (twBanner) app.insertBefore(twBanner, bar);
 
     const renderers = { settings: renderSettings, qotds: renderQotds, suggestions: renderSuggestions, schedule: renderSchedule, leaderboard: renderStats, logs: renderLogs };
     renderers[tab](panel);

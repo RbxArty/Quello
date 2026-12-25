@@ -9,7 +9,9 @@
 .portal-hero #portalDescription{color:var(--text-2)}
 .portal-invite{margin-top:12px}
 .portal-invite.is-hidden{display:none}
-.portal-section{margin-top:18px}
+.portal-section{margin-top:18px;padding:22px}
+@media(max-width:620px){.portal-section{padding:16px}}
+.portal-section>.global-board-card-head{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
 .portal-board{display:flex;flex-direction:column;gap:8px}
 .portal-board-row{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,var(--surface),var(--surface-2))}
 .portal-board-row strong{color:var(--accent);min-width:34px}
